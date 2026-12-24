@@ -1,6 +1,6 @@
 # Machinery for Automated In-Context Continual Learning Through Notes: Evidence-Corrected Companion
 ## Companion document to the ARC Prize 2026 Paper Track entry (evidence corrections, 2026-12-24)
-*Part I is the 1,500-word-maximum writeup. Parts II and III carry the corrected long-form interpretation. Appendices A to H preserve the historical campaign record; their dates and read fields are not independent preregistration proof. Current claims and scope are anchored to `register/bets.json` → `evidence_corrections` and Research PR #371 at `6f2fe86dba01bf45193e451fd55ae851a064311d`. Licence: MIT for code, CC BY 4.0 for documents, data and figures.*
+*Part I is the 1,500-word-maximum writeup. Parts II and III carry the corrected long-form interpretation. Appendices A to H preserve the historical campaign record; their dates and read fields are not independent preregistration proof. Current claims and scope are anchored to `register/bets.json` → `evidence_corrections` and Research PR #371 at `a2e28066e125d50f5eedc97d8e16051722a1c1b3`. Licence: MIT for code, CC BY 4.0 for documents, data and figures.*
 
 # Part I. The writeup
 
@@ -23,7 +23,11 @@ The parts are a writer, selector, compiler and evaluator. The register preserves
 The budget-study reference is 10 streams and a nominal 158K generated tokens per game. Exact launch settings for the primary note pairs are unavailable. Above the archived 165,900-token tolerance, 197/400 primary session annotations and 185/400 action-associated records lie above it, versus 1/75 and 0/75 in three explicit 158K reference controls. These counters are neither a common enforced cap nor billable totals.
 
 ## 2. Do the notes reach the score? (F2)
-The first cross-day read gave +5.53 (SE 2.67) [B1b]. Two same-day four-pass blocks gave −0.304164 and −2.855192 [cards-same-day, cards-same-day-3]. Their historical inverse-variance pool is −1.889877 (SE 1.442398; normal 90% [−4.262411,+0.482657], 95% [−4.716926,+0.937171]). The primary equal-block estimate and intervals are in the abstract; leave-one-game-out estimates span [−2.027453,−0.958343]. Pooling all three reads, including the cross-day one, gives −0.21 (SE 1.27; 90% [−2.3,+1.9]), a different historical estimand. All intervals are conditional game-based summaries, not inference to independently initialized memory streams or new days.
+The early cross-day B1b contrast is +5.534043 (game-bootstrap 90% [+1.253699,+10.021926], 95% [+0.501599,+10.912864]) [B1b]. The five early jobs mix note variants and one read/write-only job against shared C4/D4 controls, so they are not independent replications of one intervention. Their historical mixed pool is +1.781057 (90% [−1.611213,+5.333101], 95% [−2.258604,+6.062715]), falling to +0.842810 without B1b (90% [−2.700369,+4.477772], 95% [−3.353992,+5.169404]).
+
+Two same-day four-pass blocks gave −0.304164 and −2.855192 [cards-same-day, cards-same-day-3]. Their historical inverse-variance pool is −1.889877 (SE 1.442398; normal 90% [−4.262411,+0.482657], 95% [−4.716926,+0.937171]). The primary equal-block estimate and intervals are in the abstract; leave-one-game-out estimates span [−2.027453,−0.958343]. Pooling all three reads, including the cross-day one, gives −0.21 (SE 1.27; 90% [−2.3,+1.9]), a different historical estimand. All intervals are conditional game-based summaries, not inference to independently initialized memory streams or new days.
+
+Candidate-source availability proxies cover 180/200 plays: Spearman +0.187728 with three sources at first action, +0.014618 with six, −0.122716 with three one minute earlier, and +0.159646 with three five minutes earlier. The sign changes with timestamp composition. These are available-candidate profiles, not delivered-note evidence; the first action occurs after an opener could have been sent.
 
 Retrospective equal-block repeat effects are +4.17447, +1.74762, +1.80846 and −14.04926; the first-three mean is +2.57685 and fourth-minus-first-three is −16.62611. Repeat events overlap and labels differ in entry time, service time and note availability. These are sensitivity descriptions; all four repeats remain in the primary estimate.
 
@@ -109,9 +113,11 @@ object of study is the Duck harness family (Tufa Labs; Franzen's Milestone-2 for
   priority admission (Franzen WRITEUP; COMPARISON.md). Summaries/advice blocks cost −2 to −4; ending stalled levels −9;
   expert pruning "worse play"; temperature 1.0 nothing. Noise: same code twice 47.3 vs 48.9 public; run-mean SE ±4.8.
 - Our historical register includes early cross-day positive note reads and later same-day blocks. They are not one
-  interchangeable pool: the same-day weighted result is −1.889877, the equal-block primary result is −1.579678,
-  and the three-read pool including the cross-day first read is −0.21. Other handed-structure reads retain their own
-  designs, resolutions and missing-evidence limits rather than licensing a universal no-conversion claim.
+  interchangeable pool: B1b is +5.534043, the five-job mixed-variant pool is +1.781057 and falls to +0.842810
+  without B1b, the same-day weighted result is −1.889877, the equal-block primary result is −1.579678,
+  and the three-read pool including the cross-day first read is −0.21. The five jobs use different variants and
+  shared controls, not independent replications. Candidate-source correlations are availability proxies, not
+  delivered-note evidence. Other handed-structure reads retain their own designs and missing-evidence limits.
 - The replay diagnostic asks for an executable rule from shown transitions and evaluates saved prediction counts:
   Sol 16/23, Flash-Next 0/23 with reasoning and 1/23 without. Two matched records have 18 and 6 held-out transitions;
   on the 21 records with 20 transitions, Sol, Flash-Next without reasoning and MiMo without reasoning pass 14, 0 and 3.
@@ -166,7 +172,7 @@ The explicit budget studies use a nominal 158K generated-token reference and mea
 ### 4.2 The loop, step by step
 The saved replay records contain 0/23 Flash-Next passes with reasoning and 1/23 without; per-object results use their own cells and denominators. Tool-use, expectation and stall summaries are separate archived observations, not links in a demonstrated causal chain. Offline claim revision has a later-test denominator: 9,040 claims held and 3,813 failed on tested later levels, while 4,198 had no later level or test. The 70.3% held rate conditions on tested claims and does not estimate action uptake or memory utility.
 
-For the note channel itself, the early cross-day read is +5.53 (SE 2.67), the two same-day block means are −0.304164 and −2.855192, and the equal-block primary estimate is −1.579678. The separate three-read pool including the cross-day read is −0.21. Source-action summaries support stored-field grounding but do not prove delivery or prose correctness. The frontier `tn36` anecdote did not replicate as a cold-versus-note outcome difference. These results do not support the former claim that one delivery channel was established while every other loop step failed.
+For the note channel itself, the early cross-day B1b contrast is +5.534043 (game-bootstrap 90% [+1.253699,+10.021926], 95% [+0.501599,+10.912864]); the five-job mixed pool is +1.781057 and falls to +0.842810 without B1b, with different variants and shared controls rather than independent replications. The two same-day block means are −0.304164 and −2.855192, and the equal-block primary estimate is −1.579678. The separate three-read pool including the cross-day read is −0.21. Source-action summaries support stored-field grounding but do not prove delivery or prose correctness. The frontier `tn36` anecdote did not replicate as a cold-versus-note outcome difference. These results do not support the former claim that one delivery channel was established while every other loop step failed.
 
 ### 4.3 Why in-context transfer fails below the floor
 The archive supports narrower statements: Flash-Next's saved replay programs rarely beat the matched baseline, and offline claims often change between versions. The later-test audit counts 9,040 held and 3,813 failed claims, with another 4,198 lacking a later test; it does not justify saying every claim was tested before rewriting. Note similarity is post hoc and cannot identify the mechanism of the primary score contrast. Published frontier systems such as Memento 3 remain contrasts from different models and protocols, not proof that executable-writing capability is the sole cause of this archive's outcomes.
@@ -202,7 +208,7 @@ Claims are limited to the corrected fixed-roster note contrasts, source-groundin
 
 
 # Part IIb. The notes channel and archive evidence audits
-*Corrected 2026-12-24 from Research PR #371 at `6f2fe86dba01bf45193e451fd55ae851a064311d`. All calculations are retrospective replays of archive revision `734a5ddfb5e870bad89543d5f761b3195c13be4c`. Raw exports and the historical bet entries are unchanged. The registered +4 conversion criterion is distinct from the later descriptive +2 bound.*
+*Corrected 2026-12-24 from Research PR #371 at `a2e28066e125d50f5eedc97d8e16051722a1c1b3`, including #372. All calculations are retrospective replays of archive revision `734a5ddfb5e870bad89543d5f761b3195c13be4c`. Raw exports and the historical bet entries are unchanged. The registered +4 conversion criterion is distinct from the later descriptive +2 bound.*
 
 ## 1. Primary estimands and inference scope
 
@@ -212,11 +218,34 @@ The primary descriptive target is the average score change over the 25 observed 
 |---|---:|---|---|---|
 | Equal-block primary | −1.579678 (1.355152) | [−3.898183,+0.738827] | [−4.376574,+1.217218] | 25 games; 2 blocks; 400 plays; all repeats |
 | Historical weighted same-day | −1.889877 (1.442398) | [−4.262411,+0.482657] | [−4.716926,+0.937171] | Same blocks; inverse-variance weights |
-| Three reads incl. cross-day | −0.21 (1.27) | [−2.3,+1.9] | — | Different estimand; adds B1b +5.53 (SE 2.67) |
+| Three reads incl. cross-day | −0.21 (1.27) | [−2.3,+1.9] | — | Different estimand; adds B1b +5.534043 (bootstrap intervals below) |
 
 The individual same-day block means are −0.304164 (SE 2.34) and −2.855192 (SE 1.83). The equal-block leave-one-game-out range is [−2.027453,−0.958343]. The registered conversion bar was +4 RHAE and greater than one standard error; it was not met. The +2 interval interpretation is descriptive and is not represented as a prospectively frozen equivalence margin. Secondary one-pass Mercury and MiMo reads (+0.61, SE 1.16; −0.14, SE 2.06) are not folded into this primary estimand.
 
-## 2. Repeat-label sensitivity (retrospective)
+## 2. Early mixed variants and candidate availability (historical)
+
+The early family calculation first averages four repeats within each run and game, then compares the equally weighted mean of five jobs with the mean of shared C4/D4 controls. The five jobs are the original live-card variant, B1b opener cards, a larger/reordered block, a mixed selection policy, and a mixed read/write-only job. They are different interventions with reused controls and calendar differences, not independent replications. The 25 game differences are resampled jointly with seed 43771 and 20,000 draws. These intervals condition on the archived jobs and controls and are separate from the two-block primary estimate.
+
+| early comparison | estimate | game-bootstrap 90% | game-bootstrap 95% |
+|---|---:|---|---|
+| B1b cross-day | +5.534043 | [+1.253699,+10.021926] | [+0.501599,+10.912864] |
+| five-job mixed pool | +1.781057 | [−1.611213,+5.333101] | [−2.258604,+6.062715] |
+| mixed pool without B1b | +0.842810 | [−2.700369,+4.477772] | [−3.353992,+5.169404] |
+
+The positive highlighted B1b contrast therefore does not turn the mixed early family into an independent replication series. Omitting B1b lowers the mixed estimate, while its interval still crosses zero. All 700 early-run scores remain distinct from the 400 primary plays used for the later repeat and candidate analyses.
+
+For the candidate proxy, action-category profiles come only from the earlier no-note C4/D4 controls. For each later notes-on play, the replay selects the three or six most recently active other source games at a timestamp, computes mean cosine similarity, and compares the resulting per-game values with equal-block note effects. Each cutoff has 180 nonempty candidate pools among 200 notes-on plays.
+
+| cutoff relative to first recorded action | recent sources | coverage | Spearman | leave-one-game range |
+|---|---:|---:|---:|---:|
+| first action | 3 | 180/200 | +0.187728 | [+0.105240,+0.261796] |
+| first action | 6 | 180/200 | +0.014618 | [−0.047402,+0.092629] |
+| one minute earlier | 3 | 180/200 | −0.122716 | [−0.179604,−0.043923] |
+| five minutes earlier | 3 | 180/200 | +0.159646 | [+0.068276,+0.257012] |
+
+The first recorded action occurs after an opener could have been sent, so earlier cutoffs are composition sensitivities. Exact request payloads and invocation times are unavailable, and the historical renderer also has a character limit and level selection. These timestamped candidate sets describe availability only: they do not identify delivered notes, and their sign changes preclude a single source-similarity explanation. The correlations describe the fixed 25-game roster, not independently sampled game-family transfer.
+
+## 3. Repeat-label sensitivity (retrospective)
 
 Each row holds 25 paired games per block. The equal-block effect is the mean of the two block effects. These repeat labels index later entry into evolving concurrent runs; their event histories overlap. They are not randomized repeat assignments.
 
@@ -233,7 +262,7 @@ The fourth-minus-first-three leave-one-game range is [−18.138702,−13.219405]
 
 For notes-on runs, the median number of already-recorded other-game note rows at the first action was 22 and 21 for repeat 1, and 190 and 186 for repeat 4. At registration all counts were zero. Repeat 4's first events arrived about 1.9–2.6 hours after run start, and its median first-event-to-end duration was about 5.8 hours. Note availability, service time, completion and other serving changes therefore remain confounded. No repeat is removed from the primary estimate on the basis of this post-hoc profile.
 
-## 3. What note action summaries establish
+## 4. What note action summaries establish
 
 The two primary notes-on archives contain 741 cleared and 178 stuck notes. A retrospective matcher uses full game ID, level and timestamp before comparing stored action-category counts. It retains ambiguous candidates instead of selecting the candidate that best matches the histogram.
 
@@ -248,9 +277,9 @@ All 28 time-ambiguous cleared notes have at least one compatible suffix; seven s
 
 This establishes source grounding of stored action-category counts at the stated matching scope. Action order, board state, prose correctness and applicability are outside the measurement. The notebook builder's last-30-action input and renderer wording do not identify which lines reached another game because primary request traces are unavailable. The summaries do not show delivered prompt content or that a suffix alone can clear a level from reset.
 
-## 4. Secondary diagnostics and denominators
+## 5. Secondary diagnostics and denominators
 
-### 4.1 Note similarity (post hoc)
+### 5.1 Note similarity (post hoc)
 
 | corpus | eligible notes | Jaccard ratio [90%] | TF-IDF cosine ratio [90%] |
 |---|---:|---:|---:|
@@ -260,7 +289,7 @@ This establishes source grounding of stored action-category counts at the stated
 
 These are within-level/between-level similarity ratios over the eligible corpus and sampled pairs. Some notes share runs or earlier text. Sol's selected reads include second attempts and the notes supplied to them, so the comparison cannot isolate reader or writer model effects. Pair bootstraps do not account for all shared notes and game levels. Agreement is not accuracy. The writer-thinking comparison (Jaccard 1.04 on, 1.12 off; TF-IDF 1.24 on, 1.22 off) remains a changed diagnostic after the first attempt was voided; the MiMo writer filing order is unresolved.
 
-### 4.2 Replay records and frontier overlap
+### 5.2 Replay records and frontier overlap
 
 | diagnostic | verified archive result | limit |
 |---|---|---|
@@ -272,13 +301,13 @@ These are within-level/between-level similarity ratios over the eligible corpus 
 
 The replay verifies classification from saved counts. It does not execute generated predictors. Original predictor inputs and a validated rerun environment would be required to audit their execution.
 
-## 5. Frontier note effects: roster, selection and overlap
+## 6. Frontier note effects: roster, selection and overlap
 
 Seven complete November 1 pairs average **+1.681591**. Applying the filing's cold-nonwin selection leaves two complete pairs averaging **+55.315468**; one other cold result is incomplete. Those are different rosters, and the two-pair mean cannot settle effect size. The `tn36` and `ls20` follow-ups revisit games already present in the November 1 contrast. Within the repeats, both arms won 3/3 on `tn36` (descriptive, unpaired mean-score contrast +14.37) and 2/2 on `ls20` (+17.09).
 
 The historical inverse-variance pool is **+1.920068**, nominal 90% interval **[−8.930173,+12.770310]**. It uses the rounded −5.9 and SE 8.9 five-game register values plus raw results for three other contrasts. It assumes independence despite overlapping games and follow-up selection, and the five-game cold source is missing. It is historical arithmetic, not a confirmatory frontier estimate. The single `tn36` 0/7→7/7 observation is retained as an anecdote, not an existence proof of a note effect.
 
-## 6. Generation, caps and cost scope
+## 7. Generation, caps and cost scope
 
 The archive keeps action-associated counts separate from solver-note session annotations; the two are never added. Ratios divide arm totals by control totals at equal play counts.
 
@@ -306,7 +335,7 @@ The public notebook targets a 131,072-token context, a 12,288-token reader limit
 
 The uncapped budget comparison contains 11 wall-stopped plays. Its observed-score contrast is +35.737914; assigning all 11 zero with the same 25-game denominator gives +17.572397. This is a stopping-rule sensitivity, not a completed-run estimate. Register prices, including the first primary pair's approximate $60, and provider usage are approximate provenance. Per-arm invoices are unavailable, and none of the token counts above is a billable total.
 
-## 7. Chronology and void eligibility
+## 8. Chronology and void eligibility
 
 The companion section-date table covers rows 1–150: 126 have dated earliest and 140 dated latest entries. All 29 later register rows carry dated status markers. These markers record what the archive says; they do not substitute for independent launch or pre-outcome registration bytes.
 
@@ -324,7 +353,7 @@ The companion section-date table covers rows 1–150: 126 have dated earliest an
 
 Archive timing reconciliation does not establish preregistration. A void first attempt and a later changed diagnostic are kept separate, and no causal endpoint-change explanation is inferred from the failed Mercury control.
 
-## 8. Weak descriptive difficulty associations
+## 9. Weak descriptive difficulty associations
 
 The equal-block per-game effects were compared with three preexisting fixed-roster measures using Spearman midrank correlations. Earlier C4/D4 control headroom avoids using the same observed control on both axes; reference action counts are proxies for solution length on reference trajectories.
 
@@ -336,7 +365,7 @@ The equal-block per-game effects were compared with three preexisting fixed-rost
 
 These are weak exploratory associations over 25 observed games. Leave-one-game ranges describe case sensitivity, not sampling intervals. Selected and delivered note payloads are unavailable, so note similarity cannot be linked causally to per-game score changes.
 
-## 9. Interpretation boundaries and missing evidence
+## 10. Interpretation boundaries and missing evidence
 
 The primary result is a conditional, fixed-roster description with a registered +4 miss and wide intervals around a negative point estimate. It does not prove exact zero, a descriptive +2 equivalence margin, future-stream equivalence, or a universal boundary for handed structure. The frontier evidence remains unresolved because of selection, overlap, chronology and missing source data. The writer, replay, difficulty and offline-transfer analyses remain secondary or post hoc.
 
@@ -349,9 +378,9 @@ The campaign remains an example of an automatic note loop with explicit outcome 
 
 ## 1. Memory and the primary outcome
 
-The early cross-day read (+5.53, SE 2.67) is retained as historical evidence. It is not pooled silently with the primary same-day comparison. The historical weighted same-day result is −1.889877, while the primary equal-block result is −1.579678 with Student-t 24-df 90% [−3.898183,+0.738827] and 95% [−4.376574,+1.217218]. A separate three-read pool including the cross-day read is −0.21. The registered +4 conversion criterion was not met; the +2 bound is descriptive.
+The early cross-day B1b contrast (+5.534043; game-bootstrap 90% [+1.253699,+10.021926], 95% [+0.501599,+10.912864]) is retained as historical evidence. The five early jobs use different variants and shared controls, not independent replications: their mixed pool is +1.781057 [90% −1.611213,+5.333101; 95% −2.258604,+6.062715], falling to +0.842810 without B1b [90% −2.700369,+4.477772; 95% −3.353992,+5.169404]. None of these early pools is silently combined with the primary same-day comparison. The historical weighted same-day result is −1.889877, while the primary equal-block result is −1.579678 with Student-t 24-df 90% [−3.898183,+0.738827] and 95% [−4.376574,+1.217218]. A separate three-read pool including the cross-day read is −0.21. The registered +4 conversion criterion was not met; the +2 bound is descriptive.
 
-Repeat effects (+4.174471, +1.747618, +1.808456, −14.049257) show why a single average does not summarize every repeat label. Their first-three mean is +2.576848 and the fourth-minus-first-three contrast is −16.626105. Overlapping event histories, service time and note availability prevent a causal repeat interpretation, so all four labels remain in the primary estimate. Difficulty correlations are weak exploratory fixed-roster associations, not an explanation for this profile.
+Repeat effects (+4.174471, +1.747618, +1.808456, −14.049257) show why a single average does not summarize every repeat label. Their first-three mean is +2.576848 and the fourth-minus-first-three contrast is −16.626105. Overlapping event histories, service time and note availability prevent a causal repeat interpretation, so all four labels remain in the primary estimate. Difficulty correlations are weak exploratory fixed-roster associations, not an explanation for this profile. Candidate-source availability correlations are +0.187728 (three at first action), +0.014618 (six), −0.122716 (three one minute earlier), and +0.159646 (three five minutes earlier), each with 180/200 coverage; their cutoff dependence and missing request payloads keep them availability proxies, not delivered-note evidence.
 
 Other note formats, older seeds, provenance labels and handed manuals retain their individual designs and resolutions. They do not add up to proof that every kind of delivered structure is ineffective. Note action summaries establish source grounding of stored fields; they do not prove which note text was delivered, whether it was correct, or whether an action suffix was sufficient from reset.
 

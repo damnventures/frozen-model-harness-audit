@@ -20,9 +20,11 @@ def save(fig, tag, name):
     fig.savefig(f"{OUT}/{tag if PAPER else name}.png", dpi=180, bbox_inches="tight"); plt.close(fig)
 
 # ---------------------------------------------------------------- F1 (v9): the note system at work, two panels
-fig, (axL, axR) = plt.subplots(1, 2, figsize=(9.6, 3.6), gridspec_kw={"width_ratios": [1.15, 1]})
+fig, (axL, axR) = plt.subplots(1, 2, figsize=(9.6, 4.4), gridspec_kw={"width_ratios": [1.15, 1]})
 # left: historical reads and the equal-block primary estimand stay distinct (90% intervals)
-left = [("cross-day first read (historical)", 5.53, 1.22, 10.10),
+left = [("cross-day B1b (historical)", 5.534043, 1.253699, 10.021926),
+        ("five mixed early jobs (historical)", 1.781057, -1.611213, 5.333101),
+        ("mixed pool without B1b", 0.842810, -2.700369, 4.477772),
         ("same-day weighted (historical)", -1.889877, -4.262411, 0.482657),
         ("same-day equal-block (primary)", -1.579678, -3.898183, 0.738827),
         ("all three reads, incl. cross-day", -0.21, -2.3, 1.9),
