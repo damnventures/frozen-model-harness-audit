@@ -1,24 +1,24 @@
 # Improving a Frozen Model's In-Context Learning: No Human, No Overfitting
 
-A loop that tests the note and the reader before trusting either, run pre-registered on ARC-AGI-3. Entry to the ARC Prize 2026 Paper Track (Kaggle), Cultured Computer, November 2026.
+A loop that tests the note and the reader before trusting either, archived on ARC-AGI-3. Entry to the ARC Prize 2026 Paper Track (Kaggle), Cultured Computer, November 2026; evidence corrections applied December 2026.
 
-Handed structure multiplies a frontier model's ARC-AGI-3 score. This audit asks what it does for a frozen open model (Qwen3.8-Flash-Next, W4A16) offline on one 96 GB GPU, the Kaggle setting, in the public Duck/Franzen harness: 179 pre-registered experiments, each a declared change with its acceptance criterion filed before the run. Below the capability line nothing delivered converts, handed or the model's own notes; what converts is the token budget, at a measured and diminishing rate. The line itself is measured by a one-hour probe that places any model on one side or the other, and the reason the model's own notes do not convert is measurable without ground truth: its notes about one level are barely more alike than its notes about different levels.
+Handed structure can multiply a frontier model's ARC-AGI-3 score. This audit asks what it does for a frozen open model (Qwen3.8-Flash-Next, W4A16) offline on one 96 GB GPU in the public Duck/Franzen harness. The primary fixed-roster, equal-block note effect is −1.579678 RHAE over 25 games and two same-day blocks, with all four repeats retained. Historical weighted pools, exploratory diagnostics, resource counters and register chronology are separately scoped in the manuscript and `register/bets.json` under `evidence_corrections`.
 
 ## What is here
 
 - `paper/` — the Kaggle writeup (`writeup.md`, the body ≤ 1,500 words), the companion (`companion.pdf`, `companion.md`: the long form, the equivalence study, the lab framing, and appendices A to H including the full register), the figures with their captions and the script that draws them, and the references.
-- `register/` — `bets.json`: every pre-registered experiment with its bar, number and read; `prereg-log.md`: which journal section filed and read each row; `board-forecast-2026-10-28.md`: the private-leaderboard forecast filed before the reveal; `tag-map.json`: the writeup's short tags → register ids.
+- `register/` — `bets.json`: 179 historical entries with bars, numbers and reads, plus the `evidence_corrections` object for current manuscript claims; `prereg-log.md`: an archive section-date index, not independent proof of registration; `board-forecast-2026-10-28.md`: the private-leaderboard forecast filed before the reveal; `tag-map.json`: the writeup's short tags → register ids.
 - `instruments/` — the readers: `rhae_pair_read.py` (paired RHAE read over `reads/`), `pair_cap_read.py`, `thinking_signature.py`, `failure_read.py`, `wm_replay_probe.py` (the capability probe), `writer_consistency_read.py` (same-level vs different-level note similarity), the log and companion builders, and the patch tests.
 - `patches/` — the declared harness changes as diffs, the hosted-pair launcher, and the arm environment files.
 - `probe/` — every replay-probe output, one JSON line per cell. The 23-cell transition set (`transitions-3.jsonl`, 503 MB) is attached to this repository's release as an asset.
 - `reads/` — `benchmark.json` of every pod mirror and hosted read: the per-game numbers every pair in the paper is computed from; and `cross_game_cards.jsonl`, the model's own notes per cleared level, where a mirror wrote them.
 - `notebook/` — the flown Kaggle kernel (`franzen-b1b-v7.ipynb`) with its metadata.
 
-`DATA.md` describes the layout and what is not released (operator journal, plans, full request traces: about 100 GB, available on request to a named reader).
+`DATA.md` describes the layout and unreleased evidence. Primary request traces, exact primary launch settings and per-arm invoices were unavailable to the integrated archive audit.
 
 ## Reproduce a number
 
-A pair read: `python3 instruments/rhae_pair_read.py reads/<arm mirror> reads/<control mirror>` prints the paired RHAE difference with its interval. The capability probe: download `transitions-3.jsonl` from the release, then `python3 instruments/wm_replay_probe.py --help`. The writer read: `python3 instruments/writer_consistency_read.py reads/<mirror> [reads/<mirror> ...]` over the `cross_game_cards.jsonl` files released beside each mirror's `benchmark.json` (the open model's notes in the pod mirrors; GPT-6.1 Sol's in the `*sol*` reads); `bash instruments/writer_consistency_paper.sh` prints the paper's two numbers from the exact sets. Every number in the writeup carries a bracketed tag; `register/tag-map.json` maps it to the register row, whose `status` and `read` fields give the bar as filed and the number as read.
+A pair read: `python3 instruments/rhae_pair_read.py reads/<arm mirror> reads/<control mirror>` prints the historical paired RHAE difference with its standard error. The corrected primary equal-block and weighted-pool values are recorded in `register/bets.json` under `evidence_corrections.primary_note_effect`. The capability probe: download `transitions-3.jsonl` from the release, then `python3 instruments/wm_replay_probe.py --help`. The writer read: `python3 instruments/writer_consistency_read.py reads/<mirror> [reads/<mirror> ...]` over the `cross_game_cards.jsonl` files released beside each mirror's `benchmark.json`; `bash instruments/writer_consistency_paper.sh` prints the historical similarity reads from the exact sets. Bracketed tags map through `register/tag-map.json` to historical rows; the correction object controls their current interpretation.
 
 ## Licence
 

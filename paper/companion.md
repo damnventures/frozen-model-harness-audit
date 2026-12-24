@@ -1,48 +1,60 @@
-# Improving a Frozen Model's In-Context Learning: No Human, No Overfitting
-## Companion document to the ARC Prize 2026 Paper Track entry (assembled 2026-11-09 21:42Z)
-*Part I is the Kaggle writeup (≤ 1,500 words). Part II is the long form. Appendices A to H are the campaign record: every number in Parts I and II traces to a row, a section or a mirror listed there. Licence: MIT for code, CC BY 4.0 for documents, data and figures.*
+# Machinery for Automated In-Context Continual Learning Through Notes: Evidence-Corrected Companion
+## Companion document to the ARC Prize 2026 Paper Track entry (evidence corrections, 2026-12-24)
+*Part I is the 1,500-word-maximum writeup. Parts II and III carry the corrected long-form interpretation. Appendices A to H preserve the historical campaign record; their dates and read fields are not independent preregistration proof. Current claims and scope are anchored to `register/bets.json` → `evidence_corrections` and Research PR #371 at `a2e28066e125d50f5eedc97d8e16051722a1c1b3`. Licence: MIT for code, CC BY 4.0 for documents, data and figures.*
 
 # Part I. The writeup
 
 ## Abstract
-We present machinery for automated, in-context, continual learning: a loop that creates, tests and keeps a frozen model's learnings as notes, with no human involved at any step. Systems that learn from their own notes (Reflexion, ExpeL, AutoGuide, ACE) share one assumption: that a written note belongs in the context payload. A learning can overfit, so the loop tests that assumption continually: before a note is trusted, and again as the games change. After each game the model writes a six-line note; a selector filters which notes to retain; a compiler assembles the context payload with the relevant notes; an evaluator measures change to the score. 
+We present machinery for automated, in-context, continual learning: a loop that creates, tests and keeps a frozen model's learnings as notes. After each game the model writes a six-line note; a selector filters notes; a compiler assembles the context payload; an evaluator measures score change. The intended loop is automatic, but the archive does not independently establish preregistration for every read.
 
-We ran it for twelve weeks on Qwen3.8-Flash-Next (125B MoE, W4A16) in the public Duck/Franzen harness, offline on one 96 GB GPU, the Kaggle setting: about twelve thousand notes written and delivered, the loop live on the hidden games. We did 179 experiments resulting in three insights: (1) Models can be ranked : of more than twenty models screened, nothing under $5 per million output tokens passes; two top models do. Below that line the model's own notes are delivered and read, yet across three model families move the score by less than ±1.7 RHAE at 90%. The loop's writer test shows why: the open model's notes for one level, written in separate runs, are only 1.1 to 1.4× as alike as its notes for other levels; a top model's are 2.6 to 3.7×. What converts below the line is thinking time: 33 to 53 to 72 of 100 as the token budget rose 1.7× and 3.7×, every later read inside a band filed before the run. Above the line, where a top model reads its own notes, the channel is open (+1.9 ± 6.6).
+We ran it for twelve weeks on Qwen3.8-Flash-Next (125B MoE, W4A16) in the public Duck/Franzen harness, offline on one 96 GB GPU, with 179 register entries. Three scoped findings. (1) Across 25 observed games and two same-day blocks, retaining all four repeats, the equal-block note effect is −1.579678 RHAE (SE 1.355152; Student-t 24-df 90% [−3.898183,+0.738827], 95% [−4.376574,+1.217218]). The historical weighted same-day pool is −1.889877; the separate three-read pool including the cross-day first read is −0.21. The registered +4 conversion criterion was not met; +2 is descriptive, not a registered margin. (2) Post-hoc note similarity is low for the open model and higher on selected Sol second attempts, but shared text and run selection prevent a writer-capability attribution. (3) Budget-study scores rose 33→53→72 with more generated tokens; stopped-play sensitivity and counter scope qualify that dose–response. Above the line, selected, overlapping reads remain unresolved (+1.92, nominal 90% [−8.93,+12.77]).
 
-## 1. The loop, and where it ran (F4)
-Structure added to the context uplifts models on ARC-AGI-3 (ARC Prize Foundation, 2026): capability and effort dominate (Rodionov 2026b), and every ceiling result has a model writing a replay-verified executable (Rodionov 2026a; Memento 3, 100 RHAE with a frozen Opus 5; Tycho, Twin, Kepler). Notes from a stronger model carrying a game's mechanics and strategy lift a weaker model on that same game, across models (Agno). The same approach runs outside ARC-AGI-3: Engram (2026) trains a small reader on a stronger writer's fixed notes for knowledge-work lookups — there the reader is trained; here it stays frozen, and guidance must become action. Self-written harnesses gain +2.8, interval through zero (Lehmann and Vahdati 2026).
+## 1. The loop, and where it ran (F1)
+Structure added to context can lift ARC-AGI-3 models (ARC Prize Foundation, 2026; Rodionov 2026a,b; Memento 3; Tycho; Twin; Kepler). Notes from a stronger model can lift a weaker model on that same game (Agno). Engram instead trains a small reader on fixed notes; here the reader stays frozen. Self-written harnesses gained +2.8 with an interval through zero (Lehmann and Vahdati 2026).
 
-These processes share the same parts: (1) a writer that turns experience into notes; (2) a selector that filters which notes are worth retaining; (3) a compiler that assembles the context payload with the relevant notes; (4) an evaluator that tests what each learning does. Most trust a note once it is written. Ours measures it: the evaluator reads every change against a control with the criterion filed first, so a note that stops generalising is measured, not believed. Bracketed tags cite rows of the released register.
+The parts are a writer, selector, compiler and evaluator. The register preserves criteria and outcomes, including misses; retrospective analyses and unresolved chronology are identified rather than retrospectively called preregistered. Bracketed tags cite register rows.
 
 | | public LB (best entry) | form mean | training |
 |---|---|---|---|
 | Yi-Chia Chen (top, 43 entries) | 75.56 | undisclosed | undisclosed |
 | Franzen | 38.85 | ≈ 26 | none |
-| this submission | 30.07 | 27.3 | none flown |
+| this submission | 30.07 | 25.7 (7 healthy) | none flown |
 
-Served W4A16 on one RTX PRO 6000 (10 streams, 158K tokens per game) in Franzen's Milestone 2 Duck, unchanged but for the declared change.
+The budget-study reference is 10 streams and a nominal 158K generated tokens per game. Exact launch settings for the primary note pairs are unavailable. Above the archived 165,900-token tolerance, 197/400 primary session annotations and 185/400 action-associated records lie above it, versus 1/75 and 0/75 in three explicit 158K reference controls. These counters are neither a common enforced cap nor billable totals.
 
-## 2. Do the notes reach the score? (F1)
-The model's own notes about games just played, included in the context at the start of play. The first read gave +5.5 ± 2.7 RHAE per 25 games [B1b]. Two pre-registered four-pass replications, notes verified in every arm opener, gave −0.3 ± 2.3 and −2.9 ± 1.8 [cards-same-day, cards-same-day-3]; pooled −0.2 ± 1.3, a gain of +2 excluded. Two further families at the same capability line, MiMo V2.6 Flash and Mercury 3, read the same (−0.1 ± 2.1 and +0.6 ± 1.2 over 25 games) [mimo-cards, mercury3-cards-25]: across three families the effect sits inside ±1.7. Everything handed in from outside — a written rulebook, notes from earlier runs, a stronger model's notes, a verifying tool, a ledger of effects — was read and moved nothing (rows O1, B1d, P3, L1).
+## 2. Do the notes reach the score? (F2)
+The early cross-day B1b contrast is +5.534043 (game-bootstrap 90% [+1.253699,+10.021926], 95% [+0.501599,+10.912864]) [B1b]. The five early jobs mix note variants and one read/write-only job against shared C4/D4 controls, so they are not independent replications of one intervention. Their historical mixed pool is +1.781057 (90% [−1.611213,+5.333101], 95% [−2.258604,+6.062715]), falling to +0.842810 without B1b (90% [−2.700369,+4.477772], 95% [−3.353992,+5.169404]).
 
-The writer test explains it. Over 11,087 notes written with no earlier note in view, the open model's notes for one level are 1.1 to 1.4× as alike as its notes for other levels, with or without the writer thinking; with its own earlier note in view (741 notes), 1.2 to 1.5×. GPT-6.1 Sol, re-attempting a game with its first attempt's note in view, writes the same note again: 2.6 to 3.7× (333 notes) [writer-consistency, writer-thinking-consistency]. Below the line the model does not carry even its own note forward; above it, it does.
+Two same-day four-pass blocks gave −0.304164 and −2.855192 [cards-same-day, cards-same-day-3]. Their historical inverse-variance pool is −1.889877 (SE 1.442398; normal 90% [−4.262411,+0.482657], 95% [−4.716926,+0.937171]). The primary equal-block estimate and intervals are in the abstract; leave-one-game-out estimates span [−2.027453,−0.958343]. Pooling all three reads, including the cross-day one, gives −0.21 (SE 1.27; 90% [−2.3,+1.9]), a different historical estimand. All intervals are conditional game-based summaries, not inference to independently initialized memory streams or new days.
 
-Above the line the outcome question stays open: Sol re-reading its own notes on second attempts pools +1.9 ± 6.6 [sol-samegame, sol-headroom, sol-rep]. The loop was caught working once, in full: on tn36 Sol cold spent 1,730 actions on level 1 and cleared none of 7; reading its own note from that attempt it cleared 7 of 7. The next day both arms won, so this is the machine working, not the average.
+Candidate-source availability proxies cover 180/200 plays: Spearman +0.187728 with three sources at first action, +0.014618 with six, −0.122716 with three one minute earlier, and +0.159646 with three five minutes earlier. The sign changes with timestamp composition. These are available-candidate profiles, not delivered-note evidence; the first action occurs after an opener could have been sent.
 
-## 3. What converts below the line: thinking time (F2)
-Allowed to think longer, the same model scored 33, then 53 (1.7× tokens), then 72 of 100 (3.7×). Elasticity 0.83 [0.63, 1.01] at 1.7× (+19.3 ± 5.4) [budget-2x], replicated on a second day (+13.0 ± 5.2) [budget-2x-rep]; 0.53 [0.37, 0.75] at 3.7× (+35.7 ± 5.8) [budget-pair]; a cut to 0.54× costs −19.3 ± 4.5, elasticity 1.0 [budget-half-sameday]. The first pair measured the rate; three later reads landed inside bands filed before their runs: steep below the base budget, diminishing above. On two models that clear about one level per game, Mercury 3 and MiMo V2.6 Flash, doubling the budget bought nothing [budget-mercury, mimo-budget]: the law needs a model that converts tokens into levels.
+Retrospective equal-block repeat effects are +4.17447, +1.74762, +1.80846 and −14.04926; the first-three mean is +2.57685 and fourth-minus-first-three is −16.62611. Repeat events overlap and labels differ in entry time, service time and note availability. These are sensitivity descriptions; all four repeats remain in the primary estimate.
 
-## 4. The gate: capability, read in an hour (F3)
-The replay probe: from 20 shown transitions of a level the model writes a program that predicts the next board, scored on 20 held-out transitions against the nothing-changes baseline; a cell counts when the program beats the baseline by 20 points; the bar is 8 of 23 cells. GPT-6.1 Sol beats it on 16 [12, 20], GPT-6.1 Terra on 20 at half Sol's price [screen24-terra]; the open model on 0 to 1; with reasoning off, seven open models write programs on 18 to 23 cells and generalise on 0 to 4 [screen23]. Of more than twenty models from $0.10 to $10 per million output tokens, nothing under $5 passes, at under $10 and one hour per model. Handing a model the cell's rulebook does not help (1 and 2 beats [R2]): the line is executable-writing. The screen sorts classes, not models within one (MiMo 4 of 23 plays 6 levels, Flash-Next 1 plays 23), and the line replicates on a diffusion architecture (Mercury 3: 3 of 23) [mercury3].
+The primary archives contain 741 cleared and 178 stuck note rows. Unique source-play links matching a proper action suffix number 348/359 and 344/354 for cleared notes, and 23/25 and 21/22 for stuck notes. All 28 time-ambiguous cleared notes have a compatible suffix; seven stuck notes have none. This supports source grounding of stored action fields. It does not establish delivered prompt content, prose correctness, action order, or that a suffix alone clears a level from reset. Request traces are unavailable.
 
-## 5. The evaluator: testing our own result
-A learning can overfit; so can the audit. Seven capped controls over five days spread sd 2.9 RHAE [day-effect], so every experiment is read against its own control; a four-pass pair reads to ± 2.3 [cards-same-day]. Every experiment is a falsifiable prediction, the criterion filed before the run (Appendix B); misses stay in the register; the three budget bands resolved inside. Leaderboard values are best-of-N (Singh et al., 2025); a private-board forecast is filed before the reveal [board-forecast].
+One-pass MiMo and Mercury results are secondary (−0.14, SE 2.06; +0.61, SE 1.16) [mimo-cards, mercury3-cards-25]. Post-hoc similarity ratios (Jaccard/TF-IDF) are 1.13/1.36 over 11,087 eligible notes in other mirrors and 1.19/1.47 over 741 own-note-arm notes; selected Sol second-attempt notes give 2.60/3.65 over 333 [writer-consistency]. Notes can share runs or earlier text; agreement is not accuracy or an isolated model effect.
 
-## 6. The flown submission: nothing carried
-franzen-b1b v1 (30.07): Franzen's Milestone 2 notebook with its loop unchanged (the board rendered as text each turn, the action read from the reply, the oldest messages evicted at the context cap; 110 hidden games under a 9.5-hour wall), plus the model's own notes, written on the hidden games as they are played and compiled into the context at session start and at context drains; no note from any public game is carried in. Serve deltas (+7.85 ± 3.65 on a pod) gave no healthy draw on the box. The last slots flew the stock serve with notes: seven healthy draws, mean 25.7.
+For Sol, seven complete November 1 pairs average +1.681591; the two complete pairs whose cold run did not win average +55.315468, a selected two-game sensitivity. The historical pool is +1.920068 with nominal 90% [−8.930173,+12.770310], assuming independence despite overlapping games and follow-up selection; the five-game cold source is missing [sol-samegame, sol-headroom, sol-rep]. The tn36 0/7→7/7 observation is an anecdote: subsequent cold and noted runs all won, and the repeat bar was documented after launch.
+
+## 3. What converts below the line: generated-token exposure (F3)
+Separate budget studies read 33, 53 and 72 RHAE at 1×, 1.7× and 3.7× generation. The 1.7× pairs gave +19.25 (SE 5.41) and +13.04 (SE 5.19) [budget-2x, budget-2x-rep]; the 0.54× cut gave −19.25 (SE 4.51) [budget-half-sameday]. The uncapped pair's observed +35.74 (SE 5.75) becomes +17.57 when its 11 wall-stopped plays are assigned zero, a handling sensitivity rather than a completed-run estimate [budget-pair]. Mercury and MiMo doubling reads are secondary and do not establish a general cross-model law.
+
+Archived action/session generation ratios for the primary note blocks run in opposite directions (1.031/1.044 and 0.953/0.951), so fixed nominal budgets do not prove identical realized compute. Final generation and uncached-input fields are zero-filled and cannot establish zero usage. Register prices and provider usage are approximate provenance, not reconciled invoices.
+
+## 4. The gate: a diagnostic with denominators (F4)
+The replay diagnostic asks for a program predicting held-out transitions and counts a pass at least 20 points above nothing-changes. In 23 matched saved records, Sol, Flash-Next without reasoning and MiMo without reasoning pass 16, 1 and 4; two actual held-out denominators are 18 and 6. On the 21 records with 20 transitions, they pass 14, 0 and 3 [screen23]. Terra's registered 20/23 lacks its prediction input file. Astra's 174/217 passes cover 122 distinct cells with 95 shared cells, so they are not rescaled to a 23-cell score. Saved records do not re-execute model-authored programs. Completed archived screens report no pass below $5 per million output tokens; this is a diagnostic at recorded caps, not a general capability law. Handed-rule predictor writing is not a test of applying a prose lesson during play [R2].
+
+## 5. The evaluator: chronology and secondary limits
+The section-date table covers rows 1–150: 126 have dated earliest and 140 dated latest entries; all 29 later rows have dated status markers. These are archive statements, not independent registration proof. Row 150's three-arm amendment followed its cold start; row 151's bar followed launch; the MiMo writer filing order is unresolved. Mercury's control/handed/own scores are 0/2/3, but the required 6–10 control band failed, voiding treatment comparisons [mercury3].
+
+Exploratory difficulty associations with equal-block effects are weak: Spearman 0.085610 for earlier-control headroom, 0.091574 for median reference actions and 0.036161 for total reference actions. Leave-one-game ranges are respectively [−0.001305,+0.178121], [+0.000870,+0.234015] and [−0.079148,+0.113068]; they describe fixed-roster sensitivity, not sampling intervals.
+
+## 6. The flown submission: the loop starts empty on hidden games
+franzen-b1b v1 (30.07) uses Franzen's Milestone 2 notebook plus notes written on hidden games and compiled at session start and drains; no public-game note is carried in. The notebook targets a 131,072-token context, a 12,288-token reader limit and at most 240 writer-output tokens with thinking disabled. It is not proof of the four primary runs' launch configuration. Serve deltas (+7.85, SE 3.65 on a pod) gave no healthy draw on the box. Seven healthy stock-serve draws averaged 25.7.
 
 ## 7. Scope and release
-One frozen MoE model, one harness, one benchmark; one to four passes per arm; fourteen draws on the hidden games. Register (179 rows), pre-registration log, patches, instruments, notes corpus, notebook released (MIT, CC BY 4.0).
+One frozen model, one harness, one benchmark; one to four passes per arm; fourteen hidden draws. Register, patches, instruments, notes corpus and notebook are released (MIT, CC BY 4.0). Primary request traces, exact primary launch settings, per-arm invoices, Terra prediction inputs, the five-game cold source, delivered-note payloads and reset-from-suffix evidence remain unavailable. No causal note-delivery, common-cap, billing, or new-stream claim is made without them.
 
 ## References (not counted)
 - Shinn, N., et al. Reflexion: Language Agents with Verbal Reinforcement Learning. arXiv:2303.11366 (2023).
@@ -63,53 +75,55 @@ One frozen MoE model, one harness, one benchmark; one to four passes per arm; fo
 - Tufa Labs. The Duck harness. https://www.tufalabs.ai/research/duck-harness/ and https://github.com/Tufalabs/duck-harness (2026).
 - Franzen, D. ARC-AGI-3 Milestone 2: Building on the Duck Harness (write-up and notebook, 2026). The frozen-model baseline this audit runs on.
 - Singh, S., et al. The Leaderboard Illusion. arXiv:2504.20879 (2025).
-- Engram. Learning in a world of notes (blog post, 4 Nov 2026). https://engram.com/blog/learning-in-a-world-of-notes. Fixed notes written by a stronger model; a small reader (Qwen 3.8 27B, GLM-5.3-Flash) trained by RL with LoRA; no intervals reported.
+- Engram. Learning in a world of notes (blog post, 4 Nov 2026). https://engram.com/blog/learning-in-a-world-of-notes. Fixed notes written by a stronger writer; a small reader (Qwen 3.8 27B, GLM-5.3-Flash) trained by RL with LoRA; no intervals reported.
 
 
 
-![F1 Adoption channels](figures/v8/F1-adoption-channels.png)
+![Figure 1: The automatic-loop design](figures/F4-the-loop.png)
 
 
-![F2 The budget curve](figures/v8/F3-budget-curve.png)
+![Figure 2: Note-score contrasts and post-hoc similarity](figures/F1-notes-at-work.png)
 
 
-![F3 The floor, measured: who can write a replay-exact simulator](figures/v8/F4-discriminator.png)
+![Figure 3: Generated-token exposure](figures/F3-budget-curve.png)
 
 
-![F4 The design-law map (schematic)](figures/v8/F5-design-law-map.png)
+![Figure 4: Saved replay-prediction records](figures/F4-discriminator.png)
 
 
 # Part II. The long form
-# The conditions of adoption: how a frozen model's in-context learning becomes behaviour on ARC-AGI-3, and where it stops
+## Archive evidence: note outcomes, diagnostics and scope
 
-Long form (composer; built from draft 5 of 2026-10-22, the theory section T1 to T6, the campaign map, and the 10-21 sweep). Numbers are the register's; every external number carries its source in §2.
+Long form corrected against the integrated archive audit. Historical external citations remain in §2; current archive values and limitations follow `register/bets.json` → `evidence_corrections`.
 
 
 ## Abstract
-A frozen open-weight model (Qwen3.8-Flash-Next) in the Duck/Franzen harness scores 26 ± 2.5 on the ARC-AGI-3 hidden set. We ask how its in-context learning becomes behaviour and where it stops. The register's paired reads (Appendix A) over twelve weeks measure six conditions of adoption; no in-context lever converts (cross-game cards: pooled −0.2 ± 1.3 over three four-pass reads; hidden +1.5, s.e. 2.3); every mechanism that hands the model structure (rules, plans, verified claims, ledgers) is read and not used. A capability probe and a play screen of eleven models in the same harness locate the floor in the model: it cannot form an executable rule from shown data, while GPT-6.1 Sol clears more levels at forty times the levels per token and GPT-6 Astra clears 37 of 38 at twenty. Frontier-written executables do not transfer past the level that introduced a mechanic. Three independent campaigns (ours, OpenAI's two settings, Agno's manuals) agree on the load-bearing joints, memory retention and fact-shaped delivery, and ours adds the boundary: the facts must be about this game, written above the floor.
+A frozen open-weight model (Qwen3.8-Flash-Next) in the Duck/Franzen harness is the setting for an archive audit of written notes, generated-token exposure and saved replay diagnostics. The primary same-day, equal-block note effect is −1.579678 RHAE over 25 observed games and two blocks, with all four repeats retained. Historical weighted and cross-day-inclusive pools remain separate. Source-action summaries support grounding of stored fields, while request traces needed to establish delivered note payloads are unavailable. Saved replay records identify diagnostic differences but require their actual denominators and overlap to be reported. The frontier note result remains unresolved because its games overlap, follow-ups were selected, chronology is incomplete and the five-game cold source is missing.
 
 
 ## 1. The question
 How does a frozen small model's in-context learning become behaviour on unseen interactive tasks, and what remains when it
 cannot? ARC-AGI-3 (2603.24621) scores action efficiency against humans on games whose private mechanics are deliberately
 disjoint from the public ones; the official leaderboard excludes agents trained on public or look-alike environments. Our
-object of study is the Duck harness family (Tufa Labs; Franzen's Milestone-2 form) on Qwen3.8-Flash-Next, the form the
-pack flies: public 45 ± 3, hidden 26 ± 2.5 (our six clean draws).
+object of study is the Duck harness family (Tufa Labs; Franzen's Milestone-2 form) on Qwen3.8-Flash-Next. Historical public reads center near 45; seven healthy stock-serve hidden draws average 25.7.
 
 ## 2. Prior work
 - The open Milestone-2 write-ups attribute every step to inference: FP8 KV + longer kept history (+8 from 14.5, rellik13),
   ≤10 streams (14 streams: 29.9 vs 47.3 controlled, thread 750885), blockwise trims, prefix-cache state retention,
   priority admission (Franzen WRITEUP; COMPARISON.md). Summaries/advice blocks cost −2 to −4; ending stalled levels −9;
   expert pruning "worse play"; temperature 1.0 nothing. Noise: same code twice 47.3 vs 48.9 public; run-mean SE ±4.8.
-- Our register (55 reads, paired by game, ±3.5): cards +1 to +3 public (the one in-context lever that converted, +2.3 on
-  clean hidden means); rulebook adoption lift 1.54 vs chance, levels −8; verified rules at the null; context cut −36
-  levels; every serving lever inside the floor. The pattern: adoption without outcome (A3).
-- The capability probe: given 20 recorded transitions, write an executable rule and replay 20 held-out ones: Sol 16/23,
-  Flash-Next 0/23 with thinking (no stated rule inside 16K of reasoning), 1/23 without; eleven open models ≤ 1/5.
-- The floor read in play, same harness, same games, 55-min cap: open models ≤ 13 levels, Flash-Next 23 (3.6M generated
-  tokens), Sol 31 (126K), Argon 28 (cut), Astra 37/38 (292K). Economy: 0.6 vs 24 levels per 100K tokens (40×).
-  Independent text-only transfer exists at the frontier (Agno manuals: Gemini 3.7 Flash 37 → 96 RHAE on public); the
-  teacher's knowledge in the user turn moves a model that can execute it; it did not move ours (cards, rulebook).
+- Our historical register includes early cross-day positive note reads and later same-day blocks. They are not one
+  interchangeable pool: B1b is +5.534043, the five-job mixed-variant pool is +1.781057 and falls to +0.842810
+  without B1b, the same-day weighted result is −1.889877, the equal-block primary result is −1.579678,
+  and the three-read pool including the cross-day first read is −0.21. The five jobs use different variants and
+  shared controls, not independent replications. Candidate-source correlations are availability proxies, not
+  delivered-note evidence. Other handed-structure reads retain their own designs and missing-evidence limits.
+- The replay diagnostic asks for an executable rule from shown transitions and evaluates saved prediction counts:
+  Sol 16/23, Flash-Next 0/23 with reasoning and 1/23 without. Two matched records have 18 and 6 held-out transitions;
+  on the 21 records with 20 transitions, Sol, Flash-Next without reasoning and MiMo without reasoning pass 14, 0 and 3.
+- The play screens are separate saved observations, not token-normalized causal estimates: Flash-Next 23 levels,
+  Sol 31, Argon 28 (cut), Astra 37/38. Their generated-token counters are not billable totals. Independent text-only
+  same-game transfer exists at the frontier (Agno manuals: Gemini 3.7 Flash 37 → 96 RHAE on public).
 
 Same-game handed knowledge lifts frozen models by large factors on the public set: Agno's manuals (Gemini 3.7 Flash
 37.33 → 96.42; Grok 4.6 37.40 → 89.31; GLM-5.2, open weights, 7.92 → 83.46; tokens per game 195K → 65K). Within-game
@@ -121,15 +135,15 @@ weight reproduction. Controlled open-weight context experiments on the Franzen s
 Ours does: weak-writer seeds across games −8.6 (B1d) and the strong-writer cell (P3, pre-registered).
 
 ## 3. Method
-The form (Franzen's Milestone-2 Duck: Qwen3.8-Flash-Next W4A16 on Pennyroyal SGLang, 10 streams, 139K context, cards on); paired reads by game on one pod (25 public games + 5 held-out families; resolution ±3.5 levels); the operating point (158K generated tokens per game, Franzen's competition-budget run); the replay-verification probe (20 shown / 20 held-out transitions, exact replay, counterexample feedback); hosted play screens (five games, 55-minute cap); the training ladder (validate → load → train → merge → smoke → pair). Retractions are dated in Appendix B.
+The form is Franzen's Milestone-2 Duck with Qwen3.8-Flash-Next W4A16 on Pennyroyal SGLang. Primary note comparisons pair 25 public games over two same-day blocks and four repeat labels. The nominal 158K generated-token operating point belongs to explicit budget-study controls; exact primary launch settings are unavailable and archived counters exceed its 165,900 tolerance in 197/400 session annotations and 185/400 action-associated records. Replay diagnostics use actual held-out denominators and saved counts. Appendix B is an archive section-date index, not independent proof of preregistration; corrections and eligibility decisions are consolidated in Part IIb.
 
 
 ## 4. Results
 ### 4.1 The six conditions
 
-### A1. Channel: learning reaches action only as user-turn text delivered early
+### A1. Channel: exploratory delivery and placement observations
 
-Support: the harness's untried-action ledger line was followed on 9 of 10 sampled level-1 turns and 0 of 6 later-level turns (16 hand-sampled turns: a level effect; withdrawn as placement evidence 2026-10-29); a drain notice in the user turn made the model read its history 2.4 times more often, a placebo did not. Boundary: the same content as a documented tool argument was never used in 8,087 turns; as a model-written memory section, in 8% of turns; as a prior assistant turn, less often than as a user turn (0.24 vs 0.38). Two verification tools offered to the model were used once and never, because the model already verifies its own way (a frame diff after every action) and a second interface is redundant to it.
+The harness's untried-action ledger line was followed on 9 of 10 sampled level-1 turns and 0 of 6 later-level turns (16 hand-sampled turns: a level effect; withdrawn as placement evidence 2026-10-29). Drain-notice and channel comparisons are exploratory, with a non-neutral placebo in the channel probe. The archive records a documented tool argument unused in 8,087 turns, model-written memory sections in 8% of turns, and prior-assistant versus user-turn total-variation distances of 0.24 versus 0.38. These observations do not establish a universal placement law. For primary notes, source-action summaries ground stored fields but cannot establish delivered prompt content without request traces.
 
 ### A2. Unit size: the model learns one object's rule, never a board's
 
@@ -141,7 +155,7 @@ Support: the prober's measured-fact cards over nine games, 23 cards: 10 acted on
 
 ### A4. Vocabulary: knowledge must be stated in the actuator's language
 
-Support: cross-game cards, six lines of actionable text (what the board shows, the goal, the controls, the rule that cleared it, one trap, when it does not apply), delivered per A1, are the one module that transferred to score: +5.4 public levels on one job, +1 to +3 honestly, +1.5 ± 2.3 on hidden; every variant (formats, orderings, seeds, selection, the assistant channel) read at or below it. Boundary: the actuator gap. Of 39 faithfully reconstructed stalls, 28 carry a genuine, specific goal stated by the model (72%); 22 of those are manipulation goals ("move X to Y") with no target grid ever printed; conversion by a planner given the model's goal is 1 of 28, by a mechanical goal distance 1 of 39, by object-space subgoals 0 of 39, and one subgoal was reached without the level clearing. The model knows its goal at a stall and cannot express it in any form an actuator can take.
+Support: cross-game cards are six lines of actionable text. The early cross-day read was positive, but the primary same-day equal-block effect is −1.579678 with Student-t 24-df 90% [−3.898183,+0.738827] and 95% [−4.376574,+1.217218]. The registered +4 criterion was not met; +2 remains descriptive. Secondary hidden and variant reads retain their own scopes. Boundary: the exploratory actuator analysis reconstructed 39 stalls, of which 28 carried a specific goal stated by the model and 22 were manipulation goals without a target grid. Planner conversion was 1/28, mechanical goal distance 1/39 and object-space subgoals 0/39, with one subgoal reached without a level clear. These counts describe the reconstructed stalls and do not establish a general actuator law.
 
 ### A5. Selection: a free verifier makes a weak generator usable, and cannot lift a plateau
 
@@ -153,26 +167,15 @@ Support: on the real engine (deep-copied), blind search converts perfectly on th
 
 ### The operating point (the conditions' setting)
 
-Kaggle runs at the 1x point of the budget curve (158K generated tokens per game; public 46.5 at 1x, 58 at 1.7x, 62 at 2.6x), where tokens per game are the binding lever: more streams at a cut context generated 52% more tokens and cleared 25% fewer levels; the FP8 table served 12 to 16% slower for the same levels; reasoning effort cut by half halved clears on the same wall (downward elasticity 1.1, upward 0.2). The public board's best entries equal the expected maximum of their teams' own draws; our form's mean is 26 ± 2, best draw 30.07.
+The explicit budget studies use a nominal 158K generated-token reference and measure exposure at 0.54×, 1.7× and 3.7×. Their observed score changes are −19.25, +19.25/+13.04 and +35.74; zeroing the uncapped pair's 11 wall-stopped plays gives +17.57 as a sensitivity. Primary action/session ratios run in opposite directions across blocks, and primary counters frequently exceed the 165,900 tolerance. Serving and reasoning-effort reads retain separate designs. The public board's best entries are best-of-N; the seven healthy stock-serve draws average 25.7 and the selected public score is 30.07.
 
 ### 4.2 The loop, step by step
-Write the executable: 0/23 joint, 1/23 without thinking; per-object parts 11 to 20 of 20, composed 0 of 20. Verify by replay: a
-harness step, works. Plan on an executable: works on the true engine (29 public levels at 0.43× human) and is not reachable on
-hidden (no fork). Execute a handed plan: search/execute tools used 1 in 8,087 calls; verified verdicts adopted 37% for
-+0.1% levels; stalled goals are manipulation goals the agent cannot actuate (22/28). Observe transitions: re-derives from
-raw boards (45K chars of bookkeeping, no stated rule). Revise on error: 9/10 claims rewritten per version. The loop fails
-at every step that asks the model to hold or produce structure; the one load-bearing joint is fact-shaped delivery in
-the user turn, early (cards +5.5 ± 2.7 cross-day, then −0.3 ± 2.3 and −2.9 ± 1.8 same-day, pooled −0.2 ± 1.3; hidden +1.5, s.e. 2.3; no effect). Executables written at the frontier do not transfer past the level that
-introduced the mechanic (library S0: 2/8 beyond the nothing-changes baseline; cross-game 0). The contrast that completes
-the claim: when a stronger model writes a per-game manual, the same student class executes it (Agno: Gemini 3.7 Flash
-37 → 96 RHAE on public); the hidden set forbids that writer at test time.
+The saved replay records contain 0/23 Flash-Next passes with reasoning and 1/23 without; per-object results use their own cells and denominators. Tool-use, expectation and stall summaries are separate archived observations, not links in a demonstrated causal chain. Offline claim revision has a later-test denominator: 9,040 claims held and 3,813 failed on tested later levels, while 4,198 had no later level or test. The 70.3% held rate conditions on tested claims and does not estimate action uptake or memory utility.
+
+For the note channel itself, the early cross-day B1b contrast is +5.534043 (game-bootstrap 90% [+1.253699,+10.021926], 95% [+0.501599,+10.912864]); the five-job mixed pool is +1.781057 and falls to +0.842810 without B1b, with different variants and shared controls rather than independent replications. The two same-day block means are −0.304164 and −2.855192, and the equal-block primary estimate is −1.579678. The separate three-read pool including the cross-day read is −0.21. Source-action summaries support stored-field grounding but do not prove delivery or prose correctness. The frontier `tn36` anecdote did not replicate as a cold-versus-note outcome difference. These results do not support the former claim that one delivery channel was established while every other loop step failed.
 
 ### 4.3 Why in-context transfer fails below the floor
-A frozen model adopts a written rule only if it can hold and execute it; Flash-Next writes rules it does not play by and
-rewrites 9/10 claims before testing them (O1), and cannot form an executable rule from shown data (the probe). The
-"verified world model still loses" literature (2607.14169; 2605.05138 "premature commitment"; 2607.15439 "gains from
-model/effort > gains from harness") says the same of models above ours. Memento 3 (2610.11794) reaches 100 RHAE on the
-public set with a frozen Opus 5 and a rulebook compiled to code: the loop needs a model that writes executable rules.
+The archive supports narrower statements: Flash-Next's saved replay programs rarely beat the matched baseline, and offline claims often change between versions. The later-test audit counts 9,040 held and 3,813 failed claims, with another 4,198 lacking a later test; it does not justify saying every claim was tested before rewriting. Note similarity is post hoc and cannot identify the mechanism of the primary score contrast. Published frontier systems such as Memento 3 remain contrasts from different models and protocols, not proof that executable-writing capability is the sole cause of this archive's outcomes.
 
 
 ## 5. The boundary claim
@@ -180,8 +183,7 @@ OpenAI (July 2026): retained reasoning + compaction took GPT-5.6 Sol from 13.3 t
 tokens; the official harness discards reasoning each turn. Our form keeps it; stripping it read 17.53 on hidden (§185).
 Agno arcade (MIT): per-game manuals written in play by a strong model, verified facts, level-boundary distillation; seeded
 weaker models score far above their cold runs on the SAME games (Gemini 3.7 Flash 96.42, Grok 4.6 89.31, GLM-5.2 84.80,
-DeepSeek-V4 50.10). Our read of the same mechanism across games: seeds from 55 seen games on unseen games −8.6 hidden
-(B1d). Citation facts (read 10-21): OpenAI's post is dated July 29 2026; the 13.3 → 38.3 is on the PUBLIC set in OpenAI's own
+DeepSeek-V4 50.10). Our corresponding cross-game read is a public pod comparison, not a hidden draw; its −8.6 level contrast was discounted for host-correlated stream starvation (B1d). Citation facts (read 10-21): OpenAI's post is dated July 29 2026; the 13.3 → 38.3 is on the PUBLIC set in OpenAI's own
 harness with Responses-API settings ("retained reasoning" keeps the chain of thought between steps; "compaction"
 summarises old context instead of truncating); ARC Prize's verified score for the same model is 7.8 (semi-private,
 standard harness) and ARC Prize's stated position is that official scores use no provider-specific settings. Agno's
@@ -190,188 +192,239 @@ GPT-5.6's manuals: Gemini 3.7 Flash 96.42 / 88.78, Grok 4.6 89.31, GLM-5.2 84.80
 DeepSeek-V4 Flash 50.10. The page gives NO cold-run scores for the seeded models, so "far above its own cold run" is not
 on the page (our comparison uses ARC Prize's verified cold numbers: Gemini 3.8 Flash 35, Opus 5 30, DeepSeek 3.3);
 seeded-1 for Gemini and Grok EXCLUDE sp80 (its manual was written by an agent that had read the game's source); no
-unseen-game result is reported. Three campaigns agree on the joints, memory retention and fact-shaped delivery, and
-ours adds the boundary: the facts must be about THIS game, and below the floor the model cannot write them itself.
+unseen-game result is reported. These campaigns motivate further tests of memory retention and fact-shaped delivery. Our archive does not establish a universal same-game or capability-floor boundary; its primary estimates and diagnostics remain scoped to the observed games, records and missing evidence.
 
 ## 6. What the conditions say to a builder
 
-What the six conditions describe is adoption, not outcome: for written structure to reach a frozen small model's behaviour at all it must be small (A2), verified outside the model (A3), delivered early in the user turn (A1), stated in the actuator's vocabulary (A4), selected with a free checker (A5), and planned on the real environment behind the model (A6). On the deployed form the model's own notes meet A1, A3 and A4 and are read; their effect on the score is inside ±1.7 RHAE across three families (Part IIb). The seam meets A6 where the dynamics are exact. The boundary of A2 and A6 is the capability floor: where the model cannot write the dynamics of what it sees, the harness can verify, select and compose, and cannot supply the rule; and the same probe places every open-weight model we can serve on our side of that line. Above it the harness is the lever and its conditions are these six; below it, the lever this audit measured is the token budget (Part I §3).
+The six headings organize exploratory observations about adoption; they are not six necessary and sufficient conditions for outcome. Note-row presence, source-action grounding, delivered prompt content and score change are distinct evidence types. The primary same-day equal-block estimate is −1.579678 with the intervals reported above, while one-pass cross-family reads and writer similarity are secondary. Saved replay records are diagnostics with actual denominators, overlap and missing-input limits. Generated-token exposure belongs to separate budget studies and is not a billable or common-cap measurement.
 
 
 ## 7. Limits
-Public set leaky (Liew 2605.25931: solvable by non-intelligent strategies; private mechanics deliberately disjoint); one form family; single-run reads at the ±3.5 floor; closed-teacher data provenance is a terms-of-service and eligibility question we state rather than resolve.
+The archive covers one form family and a fixed public roster, with one to four passes per arm. Public-set leakage and closed-teacher provenance remain external limitations. Primary request traces, exact primary launch settings, per-arm invoices, Terra prediction inputs, the five-game Sol cold source, delivered-note payloads and reset-from-suffix evidence are unavailable. Registration dates are archive statements with known chronology conflicts. Secondary and post-hoc analyses do not acquire prospective status through repetition.
 
 
 ## 8. Conclusion
-Claims: the adoption conditions (A1 to A6) as measured; the capability floor as a property of the model, read across
-eleven models in one harness; the economy gap. Not claimed: transfer to unseen mechanics unless a hidden draw shows it; any
-inference lever beyond the form the pack already flies.
+Claims are limited to the corrected fixed-roster note contrasts, source-grounding counts, saved diagnostic classifications, resource-counter observations and exploratory associations stated here. The archive does not establish a universal capability floor, a delivered-note mechanism, a common primary cap, billable totals, or a resolved frontier note effect. Part IIb gives the estimands and evidence required for any stronger future claim.
 
 
-# Part IIb. The notes channel as a pre-registered equivalence study
-*Written 2026-11-02 after the last read of the notes channel (register rows through sol-tn36-ls20-replication). Every number below is a register row; the pooling is inverse-variance over independent reads and is stated with its inputs so it can be redone.*
+# Part IIb. The notes channel and archive evidence audits
+*Corrected 2026-12-24 from Research PR #371 at `a2e28066e125d50f5eedc97d8e16051722a1c1b3`, including #372. All calculations are retrospective replays of archive revision `734a5ddfb5e870bad89543d5f761b3195c13be4c`. Raw exports and the historical bet entries are unchanged. The registered +4 conversion criterion is distinct from the later descriptive +2 bound.*
 
-## 1. The claim, stated as an equivalence question
+## 1. Primary estimands and inference scope
 
-The question the campaign asked of the notes channel is not "do notes help" but "is the effect of a model's own notes on its score inside a band we can name, and on which side of the capability line". Stated that way it has a research-grade answer in one regime and an honest non-answer in the other.
+The primary descriptive target is the average score change over the 25 observed games and two same-day comparison blocks, with equal weight for every game and block. Each game's two block differences are paired before calculating the equal-block standard error. All four repeat labels and all 400 plays remain in the estimate. Equal-block intervals use Student-t critical values with 24 degrees of freedom (1.710882 for 90%, 2.063899 for 95%); historical inverse-variance intervals use a normal approximation. A run can pass earlier notes to later games; the intervals therefore describe these observed comparisons, not independently initialized memory streams, new days, harm, practical benefit, or equivalence under a prespecified margin.
 
-**Design.** The unit is a same-day pair: the same frozen model, harness and 25 public games, one declared change (notes on vs off, or a second attempt with vs without the first attempt's notes), the control run the same day, read as the paired difference in RHAE (the competition's human-relative action-efficiency score) over games, with its standard error from the per-game differences (game-clustered bootstrap where passes are pooled). Acceptance criteria were filed before every run (Appendix B); a read that misses its bar is reported with the number. A delivery check precedes every read: the notes present in the openers of the arm (log line per game); a reading check where the design allows (levels the model clears half the time, citations, the model's own words).
+| calculation | estimate (SE) | 90% interval | 95% interval | scope |
+|---|---:|---|---|---|
+| Equal-block primary | −1.579678 (1.355152) | [−3.898183,+0.738827] | [−4.376574,+1.217218] | 25 games; 2 blocks; 400 plays; all repeats |
+| Historical weighted same-day | −1.889877 (1.442398) | [−4.262411,+0.482657] | [−4.716926,+0.937171] | Same blocks; inverse-variance weights |
+| Three reads incl. cross-day | −0.21 (1.27) | [−2.3,+1.9] | — | Different estimand; adds B1b +5.534043 (bootstrap intervals below) |
 
-## 2. Below the capability line: settled
+The individual same-day block means are −0.304164 (SE 2.34) and −2.855192 (SE 1.83). The equal-block leave-one-game-out range is [−2.027453,−0.958343]. The registered conversion bar was +4 RHAE and greater than one standard error; it was not met. The +2 interval interpretation is descriptive and is not represented as a prospectively frozen equivalence margin. Secondary one-pass Mercury and MiMo reads (+0.61, SE 1.16; −0.14, SE 2.06) are not folded into this primary estimand.
 
-| read | design | estimate (RHAE, arm − control) | row |
-|---|---|---|---|
-| own notes, first read | 4 passes × 25 games vs two controls two days earlier | +5.53 ± 2.67 (cross-day) | B1b-real-cards |
-| own notes, replication 1 | 4 passes × 25 games, same-day control | −0.30 ± 2.34 | cards-same-day-pair |
-| own notes, replication 2 | 4 passes × 25 games, same-day control | −2.86 ± 1.83 | cards-same-day-pair-3 |
-| own notes, second family (Mercury 3) | 1 pass × 25, same hour | +0.61 ± 1.16 | mercury3-cards-25 |
-| own notes, third family (MiMo V2.6 Flash) | 1 pass × 25, same hour | −0.14 ± 2.06 | mimo-cards-pair-25 |
-| same game, a stronger writer's manual (Flash-Next) | 5 games, same day | 10 vs 10 levels | r1-samegame-seeding-below-floor |
-| same game, the model's OWN notes (Flash-Next) | not run; the one cell of the protocol map below the line still empty (Reflexion's own protocol); filed as pod-samegame-own-notes with a null prediction | — | pod-samegame-own-notes |
+## 2. Early mixed variants and candidate availability (historical)
 
-Pooled, Flash-Next same-day only: **−1.89 ± 1.44**, 90% interval [−4.3, +0.5]. With the cross-day first read included: −0.21 ± 1.27, [−2.3, +1.9]. Across the three families at the floor: **+0.18 ± 0.79**, [−1.1, +1.5]; with the cross-day read left out (Flash-Next same-day only, Mercury, MiMo): **−0.33 ± 0.83**, [−1.7, +1.0], the version a reviewer who distrusts the day effect would compute. Equivalence statement: below the line, a model's own notes change its score by less than ±1.7 RHAE across three families at 90% confidence from same-day reads alone (±1.5 with the cross-day read included), and by less than ±4.3 on the workhorse model alone. The filed bar for "converts" was +4; it is excluded in every pooling. The cross-day first read sits 2.4 standard errors above the same-day pair of the same design; that gap is the day effect measured in the instrument chapter (seven capped stock controls over five days, sd 2.9), and it is why the campaign's law is same-day pairs.
+The early family calculation first averages four repeats within each run and game, then compares the equally weighted mean of five jobs with the mean of shared C4/D4 controls. The five jobs are the original live-card variant, B1b opener cards, a larger/reordered block, a mixed selection policy, and a mixed read/write-only job. They are different interventions with reused controls and calendar differences, not independent replications. The 25 game differences are resampled jointly with seed 43771 and 20,000 draws. These intervals condition on the archived jobs and controls and are separate from the two-block primary estimate.
 
-Delivery and reading checks in this regime: notes in every arm opener (log lines per game, all reads); on the 85 levels the model clears about half the time, it cleared 62% with notes against 51% and 49% in the two controls (B1b); a stronger writer's manual for the same game was shown and cited in 0 of 1,236 turns (P3); Mercury saw notes in 479 openers and clears one level per game either way. The channel delivers and is read; it does not move the score.
+| early comparison | estimate | game-bootstrap 90% | game-bootstrap 95% |
+|---|---:|---|---|
+| B1b cross-day | +5.534043 | [+1.253699,+10.021926] | [+0.501599,+10.912864] |
+| five-job mixed pool | +1.781057 | [−1.611213,+5.333101] | [−2.258604,+6.062715] |
+| mixed pool without B1b | +0.842810 | [−2.700369,+4.477772] | [−3.353992,+5.169404] |
 
-## 2b. The writer, measured without ground truth (post hoc)
+The positive highlighted B1b contrast therefore does not turn the mixed early family into an independent replication series. Omitting B1b lowers the mixed estimate, while its interval still crosses zero. All 700 early-run scores remain distinct from the 400 primary plays used for the later repeat and candidate analyses.
 
-The channel has a writer as well as a reader, and the corpus the campaign left behind lets the writer be measured without knowing what a level's true rule is: if the same model writes a note for the same level in independent runs, how alike are the notes, compared with its notes for different levels of the same game? A reliable writer describes the same level the same way; an unreliable one describes it differently each time, and at most one of its descriptions can be true. No acceptance criterion was filed before this read; it is a post-hoc analysis over existing files (runs/field/pod-mirror/*/cross_game_cards.jsonl; runs/field/local-reads/*sol*/cross_game_cards.jsonl), and it is labelled so.
+For the candidate proxy, action-category profiles come only from the earlier no-note C4/D4 controls. For each later notes-on play, the replay selects the three or six most recently active other source games at a timestamp, computes mean cosine similarity, and compares the resulting per-game values with equal-block note effects. Each cutoff has 180 nonempty candidate pools among 200 notes-on plays.
 
-| writer | notes | same-level / different-level similarity, Jaccard [90%] | tf-idf cosine [90%] |
-|---|---|---|---|
-| Qwen3.8-Flash-Next, all 255 game-levels | 11,828 | 1.14 [1.13, 1.16] | 1.36 [1.31, 1.41] |
-| Flash-Next, the 86 levels Sol also played | subset | 1.16 [1.13, 1.20] | 1.39 [1.30, 1.49] |
-| Qwen3.8-Flash-Next, runs with no note of the level in view (non-card mirrors) | 11,087 | 1.13 [1.11, 1.15] | 1.36 [1.31, 1.41] |
-| Qwen3.8-Flash-Next, its own earlier note in view (the card arms, four passes) | 741 | 1.19 [1.11, 1.27] | 1.47 [1.26, 1.69] |
-| GPT-6.1 Sol, second attempts the same day with its first attempt's note in view (own or rewritten) | 333 | 2.60 [2.32, 2.83] | 3.65 [3.30, 4.08] |
+| cutoff relative to first recorded action | recent sources | coverage | Spearman | leave-one-game range |
+|---|---:|---:|---:|---:|
+| first action | 3 | 180/200 | +0.187728 | [+0.105240,+0.261796] |
+| first action | 6 | 180/200 | +0.014618 | [−0.047402,+0.092629] |
+| one minute earlier | 3 | 180/200 | −0.122716 | [−0.179604,−0.043923] |
+| five minutes earlier | 3 | 180/200 | +0.159646 | [+0.068276,+0.257012] |
 
-*Re-read 2026-11-08 with the released instrument on the released corpus (instruments/writer_consistency_paper.sh): excerpt fallbacks excluded (a note must carry GOAL), the student arms and the thinking-on arms out of the open model's set, Sol = the seven hosted reads. The 11-02 read (1.12/1.34 over 11,877; 2.18/2.36 over 407) ran before that filter; the direction is unchanged and the gap larger.*
+The first recorded action occurs after an opener could have been sent, so earlier cutoffs are composition sensitivities. Exact request payloads and invocation times are unavailable, and the historical renderer also has a character limit and level selection. These timestamped candidate sets describe availability only: they do not identify delivered notes, and their sign changes preclude a single source-similarity explanation. The correlations describe the fixed 25-game roster, not independently sampled game-family transfer.
 
-Same-level pairs are always from different runs or arms; 2,000-sample bootstrap on the pair sets. Confound stated 2026-11-09: every Sol same-level pair comes from the 11-01 three-arm cell (cold; a second attempt reading the cold attempt's note; a second attempt reading a rewrite of it) and the 10-31 same-game second attempt, so Sol's ratio measures a model carrying its note forward, not independent re-derivation; Sol's cold runs (10-17, 10-19, 11-01) do not overlap in game-levels, so no independent Sol pair exists. The like-for-like comparison is the note-in-view row: the open model 1.19 / 1.47, Sol 2.60 / 3.65. Per game, Sol's ratio exceeds Flash-Next's on 12 of 12 shared games (sk48 4.37 vs 1.00, su15 5.00 vs 1.16, bp35 2.55 vs 1.05). Within one run, across its four passes on the same day and form, the open model's ratio is 1.08 to 1.18 on all sixteen four-pass mirrors (mean 1.15): the disagreement is not a day effect or a form effect. An example, sk48 level 1, 56 open-model runs: two notes read "align three blocks in a row by extending and retracting the rod" and "stack all three blocks in one slot, ordered red, blue, black"; Sol's three runs all read "pick up the red, green and blue pieces in the shown order; up and down move the head along the rail, right extends the arm, left pulls it back".
+## 3. Repeat-label sensitivity (retrospective)
 
-What it says: below the line the notes the next game reads are, on average, not about the game, so the null in §2 has a mechanism on the writer's side as well as the reader's (the reader was tested separately with a stronger writer's accurate manual and did not use it either, r1 and P3). Above the line the writer is consistent. Agreement is not accuracy, but disagreement bounds it. The one confound, closed on 11-03: the open model's side-call writer had run with thinking off and Sol's with thinking on. Two pod passes with the open model's writer allowed to think (8192-token cap, 229 notes, excerpt fallbacks 7%) agree with each other at 1.04 [0.98, 1.10] Jaccard and 1.24 [1.08, 1.45] tf-idf, against 1.12 and 1.22 for the thinking-off notes measured the same way (writer-thinking-consistency); MiMo V2.6 Flash, hosted, the same change: 1.17 [1.04, 1.31] against 1.21 (mimo-writer-thinking-consistency, 33 pairs). Letting the writer think did not make its notes agree. The gap to Sol is the model, not the writer's budget. The original read stays labelled post hoc; these two were filed with bars before launch. For a guidance product the measure is a note-reliability screen that needs no ground truth: write twice, compare.
+Each row holds 25 paired games per block. The equal-block effect is the mean of the two block effects. These repeat labels index later entry into evolving concurrent runs; their event histories overlap. They are not randomized repeat assignments.
 
-## 3. Above the capability line: not settled, and why
+| repeat | block 1 | block 2 | equal-block effect |
+|---|---:|---:|---:|
+| 1 | +6.545391 | +1.803552 | +4.174471 |
+| 2 | +3.426582 | +0.068653 | +1.747618 |
+| 3 | +1.441624 | +2.175288 | +1.808456 |
+| 4 | −12.630252 | −15.468262 | −14.049257 |
+| first three, mean | +3.804532 | +1.349164 | +2.576848 |
+| fourth minus first three | −16.434784 | −16.817426 | −16.626105 |
 
-| read | design | estimate | row |
-|---|---|---|---|
-| Sol, five games it clears, own notes on a second attempt | 1 pass, same day | −5.9 ± 8.9 (36 vs 36 levels) | sol-samegame-own-notes |
-| Sol, eight hard games, own notes on a second attempt | 1 pass, same day, 7 games finished | +1.7 ± 19.0 | sol-headroom-own-notes |
-| Sol, tn36, the game that converted at one pass | 3 cold vs 3 noted, single-game jobs, next day | +14.4 ± 13.1 (all six won) | sol-tn36-ls20-replication |
-| Sol, ls20, the game that fell at one pass | 2 cold vs 2 noted | +17.1 ± 23.9 (all four won) | sol-tn36-ls20-replication |
+The fourth-minus-first-three leave-one-game range is [−18.138702,−13.219405]. At equal block weights, the fourth repeat decomposes into −0.341437 shared-level points, −15.047711 points from levels cleared by only one arm, and +1.339891 game-cap adjustment; the notes-on arm cleared 0.92 fewer levels per game in each block. These calculations locate where points changed without identifying the cause.
 
-Pooled: **+1.9 ± 6.6**, 90% interval [−8.9, +12.8]. This is not a null: the interval holds zero and it holds +10. The minimum effect these four reads could have detected at 80% power is about 16 RHAE. The per-game replication was filed and read as pass counts (does the note turn a loss into a win); both bars missed because every run won. What it showed is the variance the one-pass cell hid: level 1 of tn36 took between 37 and 1,730 actions across nine runs with no relation to the arm (cold 1,730, 1,447, 1,310, 51; noted 1,417, 1,288, 587, 37). A one-pass per-game outcome on this model is a draw from that distribution.
+For notes-on runs, the median number of already-recorded other-game note rows at the first action was 22 and 21 for repeat 1, and 190 and 186 for repeat 4. At registration all counts were zero. Repeat 4's first events arrived about 1.9–2.6 hours after run start, and its median first-event-to-end duration was about 5.8 hours. Note availability, service time, completion and other serving changes therefore remain confounded. No repeat is removed from the primary estimate on the basis of this post-hoc profile.
 
-What would settle the upper half: a four-pass 25-game same-day pair on Sol (minimum detectable effect ≈ 5.7 RHAE, as measured for the design below the line), about 200 game-runs at ≈ $12 each. The campaign did not have it. The companion says so rather than reading a null into a wide interval.
+## 4. What note action summaries establish
 
-## 4. What this result is, against the published family
+The two primary notes-on archives contain 741 cleared and 178 stuck notes. A retrospective matcher uses full game ID, level and timestamp before comparing stored action-category counts. It retains ambiguous candidates instead of selecting the candidate that best matches the histogram.
 
-- **Reflexion** (verbal self-reflection after a failed attempt, re-attempt the same task): our same-game second-attempt cells are this protocol. Below the line: no effect within ±4.3. Above the line: unresolved within ±13.
-- **ExpeL** (insights distilled across tasks, recalled on new ones): our cross-game notes are this protocol. Below the line: no effect within ±1.7 across three families (same-day reads).
-- **AutoGuide** (guidelines carrying the context they apply to): our condition-bearing form. Below the line +1.2 [−9.2, +11.8] (A1); above the line one pass, not resolved.
-- **ACE / Dynamic Cheatsheet** (an evolving curated playbook): our guidebook with a next-test slot. Below the line: adoption lift 1.54 against a criterion of 2.0; levels −8 [−24, +7] (O1).
-- **Memento 3** (rulebook compiled to code, accepted on exact replay): not attempted; the contrast case that reaches the human score with a model above the line.
-- **Engram, concurrent** ("Learning in a world of notes", 4 Nov 2026; a blog post, no intervals, one benchmark of 125 questions): fixed notes from a stronger writer, a small reader trained by RL with LoRA. Notes alone lift the untrained reader on knowledge-work lookups (Qwen 3.8 27B 60.0 → 72.3; that model is 0 of 23 on our probe), and training adds more. This bounds our claim rather than contradicting it: their notes carry facts to retrieve, ours carry procedures to execute over hundreds of actions, and the probe measures the second capability. Where the reader is weak they train it; we hold it frozen and certify first.
+| notes | count | unique time links | unique links with proper-suffix match | unique links matching all observed actions |
+|---|---:|---:|---:|---:|
+| cleared, block 1 | 371 | 359 | 348 | 11 |
+| cleared, block 2 | 370 | 354 | 344 | 10 |
+| stuck, block 1 | 93 | 25 | 23 | 1 |
+| stuck, block 2 | 85 | 22 | 21 | 0 |
 
-The family's positive results are on models above the line and on tasks whose failures are diagnosable in words. This campaign's contribution to that literature is the measured lower regime: a frozen open model that reads the same artifacts and does not convert them, with the band stated, and a one-hour screen that says in advance which regime a model is in. The upper regime is left where we found it: open, with the design and price that would close it.
+All 28 time-ambiguous cleared notes have at least one compatible suffix; seven stuck notes have none. One-second timing slack leaves unique-link counts unchanged. For the 692 proper-suffix cleared notes, the median earlier action count omitted from the suffix is 18 in each block.
 
-## 6. The price of a reader (the screen run across the market, 2026-11-04)
+This establishes source grounding of stored action-category counts at the stated matching scope. Action order, board state, prose correctness and applicability are outside the measurement. The notebook builder's last-30-action input and renderer wording do not identify which lines reached another game because primary request traces are unavailable. The summaries do not show delivered prompt content or that a suffix alone can clear a level from reset.
 
-To learn whether the open upper half could be bought cheaply, the capability probe (24 cells; a cell passes when the model's replay-verified program beats the nothing-changes baseline by 20 points on 20 held-out transitions; above the line = 8 of 23) was run on every OpenRouter model between the open tier and Sol that offers reasoning, with the probe's completion cap stated per row (8,000 unless noted) and every attempt in the register. Reads are clean only when the model's reasoning did not consume the cap.
+## 5. Secondary diagnostics and denominators
 
-| model | price per M in / out | cells of 23 | setting | read |
-|---|---|---|---|---|
-| GPT-6.1 Sol | 2 / 10 | 16 | effort high | above |
-| GPT-6.1 Terra | 1 / 5 | 20 | effort high, 1 cap hit in 75 | above |
-| DeepSeek V4 Pro | 0.10 / 4.11 | 2, 2, 3, 0 | high and low at a 24K cap, high at 48K (a third of iterations cut each time), then off | below; more room bought one cell |
-| Grok Build 0.1 (code-tuned) | 1.00 / 2.00 | 0 | high, cap 24K, clean | below |
-| Grok 4.3 | 1.25 / 2.50 | 1 | high, cap 24K, clean | below |
-| Kimi K2 Thinking | 0.60 / 2.50 | 0 | high, cap 24K, clean | below |
-| GLM-5.1 | 1.40 / 4.40 | 0 | reasoning off (with reasoning it fills any cap) | below |
-| MiMo V2.6 Pro | 0.43 / 0.87 | 1 | reasoning off | below |
-| GPT-6 Luna Pro | 0.10 / 0.50 | 1 | effort low, clean | below |
-| GPT-6 Luna | 0.10 / 0.50 | 0 | effort low, clean | below |
-| Claude Haiku 5.5 | 0.10 / 0.50 | 0 | high; first iterations cut, the rest carried code | below |
-| Kimi K2.6, MiMo V2.5 Pro | 0.65 / 3.41, 0.48 / 1.80 | 0 of 6, 0 of 7 | partial, stopped for cost | not read against the bar (0 of 6 cannot place a model below 8 of 23) |
-| GLM-5.3, Step 3.7 Flash, Mistral Large 4, MiniMax M3, MiniMax M3.1 Flash, Kimi K2.7 Code | 1.15 to 3.60 out | — | reasoning mandatory or unbounded; effort and budget ignored; off refused where tried | unscreenable at this cap |
-| open models (DeepSeek Flash, MiMo Flash, Nemotron, Qwen3.8-27B, GLM Flash, Mercury 3, Flash-Next) | ≤ 0.50 out | 0 to 4 | reasoning off (the screen23 convention) | below |
+### 5.1 Note similarity (post hoc)
 
-What it says: on this probe, capability arrives with price. Nothing under Terra's $5 per million output crossed the line, and the mid-price tier split into two failure modes, models that write code that does not replay, and models whose reasoning cannot be bounded or disabled and therefore cannot be measured at a fixed cap. Both are certifier facts: the first is the line, the second is a property any deployer must know before buying guidance for a model. The reader for the open above-the-line pair is therefore Terra, at half Sol's price; the pair's cost floor is set by it.
+| corpus | eligible notes | Jaccard ratio [90%] | TF-IDF cosine ratio [90%] |
+|---|---:|---:|---:|
+| open model, other mirrors | 11,087 | 1.13 [1.11,1.15] | 1.36 [1.31,1.41] |
+| open model, four-pass own-note arms | 741 | 1.19 [1.11,1.27] | 1.47 [1.26,1.69] |
+| Sol, selected hosted second attempts | 333 | 2.60 [2.32,2.83] | 3.65 [3.30,4.08] |
 
-Why the table is bimodal, and what the gap is. Three properties of the screen make the middle narrow by construction, and they are stated here so the gap is read correctly. The cell is conjunctive: a program passes only if it replays the complete transition function exactly, so one wrong rule scores as no program (DeepSeek V4 Pro's cells are one at 20 of 20 and the rest near zero; Terra fits every cell's shown transitions exactly; Kimi K2.6's best is 3 of 20). Per-cell success is a product of parsing the frames, inferring the rules and writing exact code, so a modest drop in each sends a model from Terra's zone to the floor. The budget is fixed at four iterations: Terra needs one or two; a model that would get there with ten never does. The middle is therefore not empty by nature. Mercury 3, at three of 23 on one try, reached eight of 23 under best-of-ten sampling at fourteen times the tokens (register row economy): the middle is reachable, and its price is above Terra's. What the screen measures is the line at the budget a deployer can afford, which is the line the product needs. The two cells that review left open are now read: DeepSeek V4 Pro at double the cap reached 3 of 23 with a third of its iterations still cut, so more room bought one cell; of the two code-tuned mid-price models, Grok Build read 0 of 23 cleanly and Kimi K2.7 Code could not be measured. Nothing occupies the middle at a fixed budget.
+These are within-level/between-level similarity ratios over the eligible corpus and sampled pairs. Some notes share runs or earlier text. Sol's selected reads include second attempts and the notes supplied to them, so the comparison cannot isolate reader or writer model effects. Pair bootstraps do not account for all shared notes and game levels. Agreement is not accuracy. The writer-thinking comparison (Jaccard 1.04 on, 1.12 off; TF-IDF 1.24 on, 1.22 off) remains a changed diagnostic after the first attempt was voided; the MiMo writer filing order is unresolved.
 
-## 5. Threats to validity, named
+### 5.2 Replay records and frontier overlap
 
-1. One harness, one benchmark, one score. RHAE rewards action efficiency; a note that changes which levels are reached without changing efficiency would move levels, not RHAE. Levels are reported beside every RHAE read and agree in sign.
-2. Reads above the line are one pass each on a hosted route; the day effect measured on pods (sd 2.9) is not measured for Sol.
-3. The headroom cell's per-game split conditioned on the cold arm's own outcome; regression to the mean inflated both movements, which the replication then removed. The design flaw is recorded with the read.
-4. The first read of the channel was cross-day; it is the one positive number and it is reported with its day effect, not dropped.
-5. The three-family pool assumes RHAE differences are commensurable across models with different baselines (Flash-Next ≈ 26, Mercury ≈ 3, MiMo ≈ 10). The Flash-Next-only bound (±4.3) does not depend on that assumption.
+| diagnostic | verified archive result | limit |
+|---|---|---|
+| matched replay records | Sol 16/23, Flash-Next no-reasoning 1/23, MiMo no-reasoning 4/23 | Actual held-out denominators include 18 and 6; on the 21 records with 20 transitions, counts are 14, 0 and 3 |
+| Astra corpus | 93/113 + 81/104 = 174/217 passes | 122 distinct cells and 95 shared cells; no independent-cell count or 23-cell rescaling |
+| Terra | register reports 20/23 | Prediction input file unavailable; no verified replay of that record |
+| handed rules | Flash-Next 1/23 with rules and 1/23 without; Mercury 2/23 and 3/23 | Predictor-writing diagnostic, not a test of applying a prose lesson during play |
+| offline factual transfer | 9,040 held, 3,813 failed on later tests; 4,198 without a later level or test | 70.3% conditions on tested claims; related claims are pooled and action uptake or memory utility is not estimated |
+
+The replay verifies classification from saved counts. It does not execute generated predictors. Original predictor inputs and a validated rerun environment would be required to audit their execution.
+
+## 6. Frontier note effects: roster, selection and overlap
+
+Seven complete November 1 pairs average **+1.681591**. Applying the filing's cold-nonwin selection leaves two complete pairs averaging **+55.315468**; one other cold result is incomplete. Those are different rosters, and the two-pair mean cannot settle effect size. The `tn36` and `ls20` follow-ups revisit games already present in the November 1 contrast. Within the repeats, both arms won 3/3 on `tn36` (descriptive, unpaired mean-score contrast +14.37) and 2/2 on `ls20` (+17.09).
+
+The historical inverse-variance pool is **+1.920068**, nominal 90% interval **[−8.930173,+12.770310]**. It uses the rounded −5.9 and SE 8.9 five-game register values plus raw results for three other contrasts. It assumes independence despite overlapping games and follow-up selection, and the five-game cold source is missing. It is historical arithmetic, not a confirmatory frontier estimate. The single `tn36` 0/7→7/7 observation is retained as an anecdote, not an existence proof of a note effect.
+
+## 7. Generation, caps and cost scope
+
+The archive keeps action-associated counts separate from solver-note session annotations; the two are never added. Ratios divide arm totals by control totals at equal play counts.
+
+| primary comparison | plays per arm | action-associated ratio | session ratio |
+|---|---:|---:|---:|
+| Qwen notes, block 1 | 100 | 1.030794 | 1.044098 |
+| Qwen notes, block 2 | 100 | 0.952716 | 0.950599 |
+
+The paired per-game mean session differences are +7,830.84 and −9,016.77 tokens per play. Opposite directions across blocks preclude a claim that nominal budgets alone establish identical realized compute. Session annotations cover 745 of 775 exports; all 30 missing values are MiMo gave-up plays, so complete-case session estimates change the roster. Final generation and uncached-input fields are zero-filled on all 775 and cannot establish zero usage.
+
+The archived cap diagnostic applies a 5% tolerance to the separate 158,000-token budget-study reference, giving 165,900.
+
+| run | plays | session annotations above tolerance | action-associated records above tolerance | maximum session annotation |
+|---|---:|---:|---:|---:|
+| block 1, notes on | 100 | 56 | 51 | 438,966 |
+| block 1, notes off | 100 | 49 | 46 | 491,621 |
+| block 2, notes on | 100 | 43 | 41 | 450,260 |
+| block 2, notes off | 100 | 49 | 47 | 452,742 |
+| **all primary** | **400** | **197** | **185** | **491,621** |
+| three explicit 158K reference controls | 75 | 1 | 0 | — |
+
+The available counts contradict a common enforced 158K limit on these counters. Exact primary launch settings are missing, so a different meter or configuration cannot be reconstructed from the exports. Within-pair elapsed durations differ by under 23 seconds; this is elapsed time for concurrent runs, not realizable FLOPs, power or billable time.
+
+The public notebook targets a 131,072-token context, a 12,288-token reader limit and at most 240 writer-output tokens with thinking disabled. Its writer caller does not explicitly add returned usage to the session accumulator. Those are notebook provenance observations, not the four primary runs' launch configuration, and session-minus-action differences do not identify writer tokens.
+
+The uncapped budget comparison contains 11 wall-stopped plays. Its observed-score contrast is +35.737914; assigning all 11 zero with the same 25-game denominator gives +17.572397. This is a stopping-rule sensitivity, not a completed-run estimate. Register prices, including the first primary pair's approximate $60, and provider usage are approximate provenance. Per-arm invoices are unavailable, and none of the token counts above is a billable total.
+
+## 8. Chronology and void eligibility
+
+The companion section-date table covers rows 1–150: 126 have dated earliest and 140 dated latest entries. All 29 later register rows carry dated status markers. These markers record what the archive says; they do not substitute for independent launch or pre-outcome registration bytes.
+
+| record | reconciled archive evidence and eligible interpretation |
+|---|---|
+| primary rows 134 and 140 | Common-clock compatibility intervals are [−47.91,+34.94] and [−1304.34,+36.93] minutes; zero is compatible. This checks four exports, not independent registration |
+| mixed pool 137 | Mixed intervention forms and reused controls; excluded from the primary estimate |
+| staged 143 | One delivered writer-fixed arm, one delivery-void excerpt arm, and an unlaunched second stage; not a primary replication |
+| conditional 147 | Separate conditional comparison that never launched |
+| frontier 150 | Approximate three-arm amendment follows the 08:45 cold start and precedes note-arm starts; “before any launch” conflicts with recorded timestamps |
+| frontier 151 | Approximate bar follows the 08:50 launch; no evidence here establishes it preceded outcome access |
+| writer 155 | First attempt void after cap failures; second attempt is a changed diagnostic |
+| writer 156 | Filing and launch dates conflict under recorded UTC labels; filing order remains unresolved |
+| Mercury 177–179 | Control/handed/own passes are 0/2/3. The required 6–10 control band failed, so all treatment comparisons are void |
+
+Archive timing reconciliation does not establish preregistration. A void first attempt and a later changed diagnostic are kept separate, and no causal endpoint-change explanation is inferred from the failed Mercury control.
+
+## 9. Weak descriptive difficulty associations
+
+The equal-block per-game effects were compared with three preexisting fixed-roster measures using Spearman midrank correlations. Earlier C4/D4 control headroom avoids using the same observed control on both axes; reference action counts are proxies for solution length on reference trajectories.
+
+| measure | Spearman | leave-one-game range |
+|---|---:|---:|
+| earlier-control headroom | +0.085610 | [−0.001305,+0.178121] |
+| median reference actions | +0.091574 | [+0.000870,+0.234015] |
+| total reference actions | +0.036161 | [−0.079148,+0.113068] |
+
+These are weak exploratory associations over 25 observed games. Leave-one-game ranges describe case sensitivity, not sampling intervals. Selected and delivered note payloads are unavailable, so note similarity cannot be linked causally to per-game score changes.
+
+## 10. Interpretation boundaries and missing evidence
+
+The primary result is a conditional, fixed-roster description with a registered +4 miss and wide intervals around a negative point estimate. It does not prove exact zero, a descriptive +2 equivalence margin, future-stream equivalence, or a universal boundary for handed structure. The frontier evidence remains unresolved because of selection, overlap, chronology and missing source data. The writer, replay, difficulty and offline-transfer analyses remain secondary or post hoc.
+
+The following evidence is unavailable and is not reconstructed in prose: primary request traces and delivered-note payloads; exact primary per-arm launch settings; per-arm invoices; Terra prediction inputs and a validated rerun environment; the five-game Sol cold source; reset-from-suffix evidence; and independently initialized memory streams with prespecified new-stream margins. No paid model calls were made for these corrections.
 
 
-# Part III. The paper in the program's frame
-The lab's program (its direction-of-work and research-thesis documents) runs one loop: a frozen model learns in writing how to act, verified by what happens next, improved from its own record, portable across models, with an evaluator measured before anything optimizes against it. Its execution rule is that every experiment runs first where failure is free, on games. This paper is that first run: every stage of the loop executed on games, complete, with the place where it stops measured. Memento 3 closed the games loop on a frontier model; we ran ours on an open model below the floor and mapped the boundary. The campaign's contribution is the map: where a frozen model below the floor takes written structure and where it does not, with the budget as the lever that moves and the screen that says which regime a model is in. What follows is how each result lands on the program's bets, what it changes in the program's own text, and the one claim the paper makes beyond games.
+# Part III. Evidence-guided interpretation
 
-## 1. Bet by bet
+The campaign remains an example of an automatic note loop with explicit outcome records, but the archive does not support a closed system-wide theory of adoption. Current claims are divided into fixed-roster primary contrasts, secondary diagnostics, retrospective sensitivity analyses and missing evidence. This separation replaces the former universal claims about preregistration, capability floors, delivery and conversion.
 
-**Bet 2, continual learning in memory, not weights.** The paper's central null, now complete. The only structure that ever leaned positive for a frozen model was its own record: cards it wrote minutes earlier about the games of the same run read +5.5 ± 2.7 RHAE per 25 games in a four-pass read across days, then −0.3 ± 2.3 and −2.9 ± 1.8 in two pre-registered same-day four-pass replications (pooled −0.2 ± 1.3; +2 excluded; the cross-day read sits 2.4 s.e. from the same-day pair; hidden +1.5 s.e. 2.3): no effect at this resolution on this class of model. Everything handed to it from outside, a stronger model's manuals, a harness-written rulebook, verified facts, tools, ledgers, older seeds, showed no effect within each pair's resolution, or read negative. The provenance pair (10-28) narrowed the mechanism: labelling the same cards as another agent's changed nothing (+0.9 ± 5.1), so adoption does not run through authorship. Recency is measured (older seeds within the pair's resolution); the format half of the clause was read on 10-28: the same notes rendered as prose instead of cards cost −4.7 ± 6.2 RHAE, the predicted sign at 0.76 s.e., a lean and not a resolution (register w3-prose-format). Training the weights instead deleted the model's reasoning (median 1,766 → 171 to 222 characters) and never beat parity on play. The program's line "we do not train model weights" stands on cost, portability and the data boundary; this is one measured case in its favour, a warning from one model family; no doctrine is proved.
+## 1. Memory and the primary outcome
 
-**Bet 4, portable behavior across models, and its floor.** The program names a capability floor under certified renderings; the paper measures it. Below the floor a model cannot write a replay-exact simulator of a level (open class 0 to 4 of 23 cells, GPT-6.1 Sol 16, GPT-6 Astra 174 of 217), and below it no handed structure converts. The floor replicated on a diffusion architecture (Mercury 3), on the strongest open models in play (MiMo, DeepSeek V4.1 Flash at 6 levels against 23), and under sampling (best-of-10 lifts Mercury 3 → 8 of 23, half of Sol's single try — measured once, 10-27; not reproducible on the same endpoint label on 11-06, 0 of 23 [mercury-line-bo10-control]). The program's own sentence "the rulebook ports as language, while compiling it to verified code needs a model above a measured floor" is this paper's boundary claim, with the floor now a screen anyone can run in an hour.
+The early cross-day B1b contrast (+5.534043; game-bootstrap 90% [+1.253699,+10.021926], 95% [+0.501599,+10.912864]) is retained as historical evidence. The five early jobs use different variants and shared controls, not independent replications: their mixed pool is +1.781057 [90% −1.611213,+5.333101; 95% −2.258604,+6.062715], falling to +0.842810 without B1b [90% −2.700369,+4.477772; 95% −3.353992,+5.169404]. None of these early pools is silently combined with the primary same-day comparison. The historical weighted same-day result is −1.889877, while the primary equal-block result is −1.579678 with Student-t 24-df 90% [−3.898183,+0.738827] and 95% [−4.376574,+1.217218]. A separate three-read pool including the cross-day read is −0.21. The registered +4 conversion criterion was not met; the +2 bound is descriptive.
 
-**Bet 3, the evaluator measured first.** The instrument chapter is the program's rule applied to itself: the same fixed system read five times spread 87 to 106 levels; a single pair resolves ±5; every number in the paper carries that. The best-of-N reading of the public board, with a private-board forecast filed before the reveal, is the evaluator measured against the field.
+Repeat effects (+4.174471, +1.747618, +1.808456, −14.049257) show why a single average does not summarize every repeat label. Their first-three mean is +2.576848 and the fourth-minus-first-three contrast is −16.626105. Overlapping event histories, service time and note availability prevent a causal repeat interpretation, so all four labels remain in the primary estimate. Difficulty correlations are weak exploratory fixed-roster associations, not an explanation for this profile. Candidate-source availability correlations are +0.187728 (three at first action), +0.014618 (six), −0.122716 (three one minute earlier), and +0.159646 (three five minutes earlier), each with 180/200 coverage; their cutoff dependence and missing request payloads keep them availability proxies, not delivered-note evidence.
 
-**Bet 1, a predictive model of the next state.** The replay probe is the program's bet 1 on games: predict the next state from the situation and the move, scored on held-out transitions against the marginal. Typed-decision models (Jev, Laya, Mercury Decide) sit at chance on it; frontier language models clear it; the open class does not. One implication for the state-sufficiency study, which comes first on the person side: sufficiency may be model-dependent, and a state that predicts the next turn for one reader may not for another, so the study should read its state with more than one model.
+Other note formats, older seeds, provenance labels and handed manuals retain their individual designs and resolutions. They do not add up to proof that every kind of delivered structure is ineffective. Note action summaries establish source grounding of stored fields; they do not prove which note text was delivered, whether it was correct, or whether an action suffix was sufficient from reset.
 
-**Bet 5, the human reference.** RHAE is a human baseline on action efficiency, and the paper reads every result in it. That is the metric's property; the person loop's version differs: bet 5 is role-appropriate behavior scored by the person's outcomes over time, and nothing on games speaks to it. The row is here so the mapping is complete; it is not evidence.
+## 2. Replay diagnostics and model comparisons
 
-## 2. What the paper corrects in the program's text
-The direction document's §4 cites the campaign at an earlier state. The audited values: own-run cards +5.5 ± 2.7 cross-day, then −0.3 ± 2.3 and −2.9 ± 1.8 same-day, pooled −0.2 ± 1.3 (hidden +1.5 with s.e. 2.3): no effect, +2 excluded; pre-registered experiments 138 against the text's "sixty-plus"; the 20-of-20 frontier simulator line is now Sol 16 of 23 cells and Astra 174 of 217, the open class 0 to 4; add the provenance result (authorship-insensitive). The adherence split (37% changed course, outcome per token flat) stands as cited. The channel law does not: its "9 of 10 early, 0 of 6 late" was a level-1-versus-later count on 16 hand-sampled turns; what the record holds is a lean (user-turn text moved deliberation 1.6× more than an assistant turn, exploratory) and a tool argument never called in 8,087 turns, and the program documents now say so.
+The replay screen is a diagnostic over saved records. Sol, Flash-Next without reasoning and MiMo without reasoning pass 16, 1 and 4 of 23 matched records, using actual held-out denominators; on the 21 records with 20 transitions, the counts are 14, 0 and 3. Astra's 174/217 records cover only 122 distinct cells with 95 shared cells and are not scaled to 23. Terra's registered 20/23 cannot be independently replayed because its prediction input is missing. The Mercury treatment trio is void because its control scored 0, outside the required 6–10 band; the archive does not establish why the control changed.
 
-## 3. The one claim beyond games, with its condition
-Below its capability floor, a frozen model converts none of the structure delivered to it at the resolution a pair buys (±2.3 RHAE at four passes); its own recent record included (pooled −0.2 ± 1.3 over three four-pass reads; the format clause measured once as a lean: prose −4.7 ± 6.2); it reads everything and uses none of it at a size a pair resolves. Above the floor, outside structure is used, and what governs is the channel law of placement (early user-turn text, never a tool argument); our own read there (Sol, eight hard games, three arms, one pass) has the pairs at zero over seven games, and the two per-game movements of that pass dissolved in a same-day replication (ten runs, all won), so the upper half is unresolved (pooled +1.9 ± 6.6 RHAE over four reads: an effect up to about +13 is not excluded); the notes were delivered and read. On games both halves are measured: the open class below the floor (0 to 4 of 23) and the frontier above it (Sol 16, Astra 174 of 217, 20 of 20 on the simulator cells). Figure 1 maps the two regimes and the probe score that places a model on one side of the floor. For the program this is the design law for the rulebook of a person (a rulebook here is a curated, evolving set of natural-language guidelines the model reads and interprets in the situation; nothing in it is compiled to code or executed as a script), and the condition is what certification per model is for: a designer's rulebook is read and used by a model above the floor, and must be rendered into the model's own format and re-entered close to the moment it governs for a model below it. Without the condition a careful reader would say the campaign refutes the Lab's conversational program; with it, the campaign says what the program's compilation step has to do. The paper does not claim the person-side loop closes; it claims the games-side run of the loop is complete, with its floor measured.
+These limits preclude a universal model-capability law or a purchase rule based on a rescaled frontier point. The useful diagnostic result is narrower: saved predictor outcomes differ substantially across the recorded models and settings, and the files needed to rerun some of them are missing. Handed-rule predictor writing also differs from applying a prose lesson during play and should not be used interchangeably with it.
 
-## 3a. The lane, so the next compute goes to the right place
-The paper names where compute buys score and where it does not, and that is the lane. First run the screen: one hour, under ten dollars, and a model is placed above or below the floor. Above it, the structure a harness writes (rulebooks, verified models, compiled profiles) is used, and the work is the harness and its verification, the program's Bets 2 and 4. Below it, only two things move the score: tokens per progressing game at about half-elasticity, and the model's own recent notes; everything handed from outside is read and unused, so compute spent on handed structure below the floor is wasted. The research that follows is therefore ordered: the screen first, the evaluator second, the written structure third, and only on a model that passed the screen. That is the sentence a funder or a partner needs to decide where their compute goes.
+## 3. Evaluator chronology and eligibility
 
-## 3b. Three design constraints the record hands the product, each with its rows
-- **Selection over compression.** Every arm that compressed context lost or broke: the deep drain cut prompt tokens per action 27.9% and read −4.0 [−15.5, +8] (A5), the compaction split was killed at hour one (+53.5% uncached tokens per action, B4-compaction-split), the drain notice read −10 [−20, 0] (A6), compaction at drains missed its gate (D4). Every arm that selected less, more relevant structure held or gained: card dose is flat (median 3 cards, slope −0.25 levels per card, B4-card-dose) and a bigger block read −3.95 against the smaller one (B1c). Detectors that choose what enters are the measured direction; summarisers are not.
-- **Recency over completeness.** Minutes-old notes read +5.5 ± 2.7 across days and then −0.3 ± 2.3 and −2.9 ± 1.8 same-day (pooled −0.2 ± 1.3: no effect); the same notes from an earlier run showed no effect within the pair's resolution (B1d); the label on them changes nothing (provenance +0.9 ± 5.1). A rule that re-enters close to the moment it governs is the shape the record favours; a complete profile at turn zero is the "old seed" case.
-- **Nothing delivered converts below the floor, the model's own record included.** Eleven channels, handed and own, showed no effect within resolution or read negative (F1). Above the floor the ceiling papers show handed structure used, and our own three-arm read there is a zero pair whose one per-game conversion did not replicate; the screen says which regime a model is in.
-What the record does NOT yet hold, named: (a) placement. The lab's "placement is law" rested on a 9-of-10 count that is a level-1-versus-later effect on 16 hand-sampled turns; prompt position was never measured. What exists is an exploratory probe (user-turn text moved deliberation 1.6× more than an assistant turn, total variation distance 0.38 vs 0.24, placebo not neutral) and a tool argument never called in 8,087 turns. Placement is a lean until the person-side rendering A/B reads it. (b) Facts versus norms: the cards carried situation facts; the product's rules are behavioural directives; the transport is measured, the content type is not. (c) Triggered versus cadence: the games injected on a cadence; detectors inject on state; the closest triggered arms (stall lines) showed no effect within their resolution, so triggering is measured in the same A/B. The build order these force: the evaluator first (the instrument's own variance before any delta), the screen per deployment model, then the rendering A/B with norms, triggered, on the evaluator.
+The section-date table has 126 dated earliest and 140 dated latest entries across rows 1–150, and all 29 later rows have dated status markers. Primary common-clock intervals include zero, but this is compatibility rather than independent registration evidence. Row 150's amendment followed the cold start, row 151's bar followed launch, and row 156's filing order remains unresolved. The writer analyses are post hoc or changed diagnostics; conditional and unlaunched rows stay unlaunched; delivery-void and control-void arms do not become treatment evidence by being reported beside valid runs.
 
-## 3c. The budget law, said at its strength
-"A measured budget law on three ratios, exponent 1.0 on a same-day cut to 0.54×, 0.83 at 1.7× (replicated on a second day at 0.48) and 0.53 at 3.7× in the score's units, steep below the base budget and diminishing above it, agreeing with a 0.47 cross-day slope, with its condition measured (on a model that clears one level per game, 2× buys nothing), and the screen that tells you which side of the floor your model is on." Never "scaling law" unqualified: under two octaves, one model, one harness, one benchmark. One cheap run after the deadline makes "replicated across models" true: the same screen plus one budget pair on a second model (≈ $35 to $90 by model).
+The useful evaluator lesson is concrete: retain timestamps, attempt eligibility, missing inputs and analysis status beside every number. Appendix A preserves the historical register and Appendix B preserves its section-date index; `register/bets.json` → `evidence_corrections` supplies the current interpretation.
 
-## 3d. The ladder: what more compute buys here, each rung priced
-The campaign's prices are the cost function of a map, not the budget of a lab. Rung 1, done: the instrument. Any claim about written context in this setting is a 25-game same-day pair at ≈ $25 (±5 to 7 RHAE) or four passes at ≈ $60 (±2.3), with its acceptance criterion filed first. Rung 2, done: the screen. One hour and ≈ $10 places a model's class above or below the floor; eleven models and two architectures placed. The screen separates classes, not models within a class: Flash-Next (0 to 1 of 23) and Mercury 3 (3 of 23) both sit below it and differ by twenty levels in play, so within the open class play depth, not the probe, orders models, and the budget law's elasticity is a play-depth property. Rung 3, filed for 10-30 (register rows cards-same-day-pair-3, budget-pair-half, budget-pair-mercury-2x): the law's downward step in the score's units, the law on a second model and architecture (band [0.3, 0.9] = replicated; ≈ 0 = the law's condition, stated), and the third four-pass read of the cards channel (read 10-31: −2.9 ± 1.8; the channel closed at zero); ≈ $125 in all. Rung 4, proposed: the compute-allocation table. The screen plus one budget pair per model family, ≈ $70 to $140 each: which model, at which token budget, returns what score, with its interval. The paper's one-model limitation is the reason this rung exists: the findings are model-conditional and replicating one costs a pair; to our knowledge no published table of this kind exists for agentic play. Rung 5, proposed: the same loop on the conversational side, the evaluator calibrated first with the field's own battery (blind human agreement with an agreement coefficient, per-rater strictness, self-preference, threshold stress tests, a held-out conversation set quarantined from rubric work), then the rendering A/B with token-matched renderings, closing the two named links (facts to norms, cadence to triggered). What a hundred times the compute buys here is not a point further along the curve (the law is measured on under two octaves and says nothing beyond them) but coverage and resolution: the table across model families, and every interval narrowed to the decision's need. Most labs scale compute and hope; this record measured what compute buys before scaling it: the instrument prices a read, the screen prices a model, the law prices tokens, and the adoption constraints say what to write.
+## 4. Generated tokens, caps and costs
 
-## 4. What the paper gives the raise (scoped implications, none a result)
-- The method is the asset: research run as forecasting. Every experiment is a falsifiable prediction with a resolution event: the criterion is filed before the run, the run resolves it, and the register is the record (the loop run end to end where failure is free, retractions logged). Where a quantitative range could be stated it was: the three budget bands resolved inside (the 1.7× step twice and the cut; the first 3.7× pair measured the rate without a band), and six leaderboard predictions resolve at the reveal. A lab that grades its own numbers this way is the lab you let grade behavior. Every lab-side statement opens with the law and the floor; the nulls are the law's evidence; "one model, one harness, one benchmark" never stands without its companion clause, that the screen exists because findings are model-conditional and replicating one costs a pair (§3d).
-- The instrument discipline. The game score is exact, so there is no grader to validate; the checks that apply are the ones run here: day noise decomposed to sampling, pair resolution measured, acceptance criteria filed before each run, a forecast filed before the reveal. The conversational evaluator does have a grader, and gets the standard grader battery before any delta is trusted: blind human agreement with an agreement coefficient, per-rater strictness, self-preference checks, threshold sensitivity, a held-out set quarantined from rubric work, and a multiple-comparison correction.
-- The first measured design law for a written rulebook, with its condition: below the floor, delivered structure does not convert at the resolution a pair buys, the model's own recent record included (pooled −0.2 ± 1.3 over three four-pass reads); above it, the ceiling papers show it used. That is why the product screens the model first and compiles a profile per model; the nulls are the law's evidence.
-- The condition that separates us from Memento 3, Kepler, Twin and Tycho without contradicting them: they reach ceiling by writing and repairing an executable model with a model above the floor; we measure what remains when that capacity is absent.
-- The field converged in six weeks (Lencevicius, Wu, Lehmann & Vahdati), each on a different cell; ours is the one a deployer lives in: frozen, offline, unseen situations.
-- Leaderboards are best-of-N and we said so before the reveal (+6 to +11 over form means at 10 to 200 entries), in the lineage of The Leaderboard Illusion (Singh et al., 2025).
-- Off the slide: closure, Memento failing in general, the law above the floor, any score.
+The 0.54×, 1.7× and 3.7× budget studies measure generated-token exposure under their own protocols. The uncapped contrast is +35.737914 with observed scores for 11 stopped plays and +17.572397 when those plays are assigned zero. Primary action/session ratios change direction across blocks, so nominal caps do not prove equal realized compute.
 
-## 5. Citation map (quotes ≤ 15 words, verified at the source)
-- §1: Rodionov 2607.15439 ("results indicate public-set saturation only"); Lehmann & Vahdati 2610.30499 (+2.80, 95% [−1.44, 7.35]); Memento 3 2610.11794 (100 RHAE, 44% of human actions); Tycho, Twin, Kepler, Prime Agent (ceilings); ARC Prize adapter table.
-- §1 also: Lencevicius 2610.26632 (86% of the 63-point adapter gap recovered by summarising with a note-taking invitation); our own-notes channel sits inside the known gap.
-- §2: Xiong ACL 2026 (experience-following); Wu et al. 2610.11450 (33 of 630 script references cross a task boundary; the independent non-transfer our +5.5 is the positive residual of); Agno arcade (seeded lifts, same games); the provenance pair (ours).
-- §3: Lee 2607.14552 (answer-conditioned chains degrade distillation); Why2Speak 2608.20670 beside E1 only.
-- §4: Liu 2609.15309 (Elo per token); cosmorin's notebook (the 35-point scheduling defect); the same-day budget pair (ours).
-- §5: ARC-AGI-3 report 2603.24621 (RHAE); the screens (ours).
-- §6: No Neutral Harness 2608.21382 if space allows; the day-effect reads and the board forecast (ours).
-- Never verbatim: Memento 3's first sentence.
+The primary archive contains 197/400 session annotations and 185/400 action-associated records above the 165,900 tolerance, compared with 1/75 and 0/75 in explicit reference controls. Exact primary launch settings are missing. Notebook settings describe the published notebook, not the primary runs. Token counts are not billable totals; register prices and provider usage are approximate provenance without per-arm invoices.
+
+Future spending decisions therefore require the missing configuration and invoice evidence rather than a false precision derived from these counters. The archive does not justify a universal scaling law, a common-cap assertion, or a priced prescription for another model.
+
+## 5. What a stronger study would require
+
+A prospective test should independently initialize memory streams, prespecify margins and separate repeat scheduling from note availability. It should retain request traces and delivered-note payloads, exact per-arm launch configurations, billing receipts, predictor inputs and reset-from-suffix checks. Frontier analyses need the five-game Sol cold source and an analysis roster that accounts for overlapping follow-ups. Terra needs its prediction inputs and a validated rerun environment. These are evidence requirements, not results that can be filled in by prose.
+
+No person-side or cross-domain claim follows from the games archive alone. The current contribution is a reproducible account of what the available traces establish, where their descriptive estimates are sensitive, and which stronger claims remain unavailable.
 
 
-# Appendix A. The register (179 rows, bar filed before every read)
+## 6. Citation map
+
+External work remains context for the archive rather than substitute evidence: Rodionov 2605.05138 and 2607.15439 on executable models and harness effort; Memento 3 (2610.11794), Tycho (2607.28287), Twin (2608.14490) and Kepler (2610.00834) as frontier systems; Lehmann and Vahdati 2610.30499 for a controlled harness study; Agno for same-game manuals; OpenAI for retained reasoning and compaction; Engram for training a reader on fixed notes; and Singh et al. (2504.20879) for best-of-N leaderboard interpretation. Their protocols and evidence differ from the primary fixed-roster comparison reported here.
+
+
+# Appendix A. Historical register (179 rows)
+
+*The entries below are preserved as historical claims, including superseded interpretations. They are not independent proof of preregistration and are not the current manuscript's claim surface. Use Part IIb and `register/bets.json` → `evidence_corrections` for corrected estimates, denominators, eligibility and missing-evidence limits.*
 *A row counts as read when a run produced its number (a miss, null, void, pass, conversion, or a measured value); rows parked, held, filed, running, or closed without a run do not: B1f-card-v2, B1g-assistant-channel, B3-deep-drain, B7-temperature, L2-goal-ledger-switch, S5-slot-priority-dprime, S6-reap, S7a-fp8-ple-numerics, S7b-streams-at-context, Sol-economy, T-lane, board-forecast-private, cards-fourth-read-conditional, mercury3-bo30-curve, pod-samegame-own-notes, power, sol-tn36-coverage-vs-verdict, spec-steps-cell, submission-hour, terra-play-screen, training-mechanism-packing. Counted by runs/lib/update_counts.py.*
 *Short tags used in the writeup map to register ids as follows: B1b → B1b-real-cards; budget-pair → budget-pair-same-day; screen23 → screen23-open-models-noreason; R2 → r2-rules-handed; mercury3-cards-25 → mercury3-cards-25; mercury3 → mercury3-replay, mercury3-play-textonly; board-forecast → board-forecast-private; day-effect → day-effect-controls; cards-same-day → cards-same-day-pair; budget-2x → budget-pair-2x; budget-half → budget-pair-half; budget-mercury → budget-pair-mercury-2x; cards-same-day-3 → cards-same-day-pair-3; sol-samegame → sol-samegame-own-notes; budget-half-sameday → budget-pair-half-sameday; budget-2x-rep → budget-pair-2x-replication; sol-headroom → sol-headroom-own-notes; mimo-cards → mimo-cards-pair-25; mimo-budget → mimo-budget-pair-2x; sol-rep → sol-tn36-ls20-replication; writer-consistency → writer-consistency; writer-thinking-consistency → writer-thinking-consistency; screen24-terra → screen24-terra.*
 
-# The register, rendered (179 rows; source register/bets.json; synced 2026-11-09 21:41Z)
+# The historical register, rendered (179 rows; source register/bets.json; synced 2026-11-09 21:41Z)
 
-Every bet with its status, its number and its read, in filing order. The bar was filed before the read in every row; the pre-registration log (paper/prereg-log.md) lists the filed and read sections.
+Every bet appears with its historical status, number and read in filing order. The section-date index in Appendix B lists dates as written; it does not establish that a bar preceded launch or outcome access in every row.
 
 | # | id | status | bet | number | read | where |
 |---|---|---|---|---|---|---|
@@ -556,12 +609,12 @@ Every bet with its status, its number and its read, in filing order. The bar was
 | 179 | `mercury-line-own-rules` | FILED 2026-11-05T18:55Z before any launch; ≈ $5 per arm (the 10-28 best-of-10 cost ≈ $5: 10.3M output tokens at $0.35/M); three arms the same hour ≈ $15; the lead's word. | The same best-of-10 probe with Mercury's OWN world model from its earlier best-of-10 attempt handed back per cell (--rulebook-from mercury3-replay-bo10.jsonl): Reflexion's protocol on the probe, where every answer is verified by replay | bar: ≥ control + 4 cells = its own rules pay on a second attempt at the line; within ±3 = not shown; ≤ control − 4 = cost. Mechanism row: 23 of 23 cells produce programs; the rulebook text present in the prompt of every cell of the handed arms; output tokens per arm reported (the 14× of the control). | VOID 2026-11-06 (control outside the filed band): 3 beats of 23 against a broken zero control; not a read. Mechanism: rulebook present 22/23 (lp85:L1's own final_text was 209 chars of mid-revision chatter, correctly refused by the loader's 400-char floor - that cell ran as de-facto control and scored identically across all three arms, an internal consistency check); programs 22/23 (lf52:L3 final-iteration no-code). | §400 |
 
 
-# Appendix B. Pre-registration log
-*The bar and read texts below are verbatim register rows; internal names in them (e.g. "the Studio") refer to the Lab's conversational program.*
+# Appendix B. Archive section-date index
+*The bar and read texts below are verbatim historical register rows; internal names in them (e.g. "the Studio") refer to the Lab's conversational program. Dates and status markers do not independently establish registration before launch or outcome access.*
 
-# Appendix: pre-registration log (register row → the book sections that filed and read it, with the sections' own stamps)
+# Appendix: archive section-date index (register row → cited book sections and their stamps)
 
-Regenerated from runs/ledger/bets.json (150 rows) by runs/lib/prereg_log.py. 'filed' is the stamp of the earliest cited section, 'read' of the latest; rows citing one section were filed and read in it; rows citing none were registered before the book's section stamps began (September) and carry the register's own status text.
+Regenerated from runs/ledger/bets.json (150 rows) by runs/lib/prereg_log.py. 'filed' is the stamp of the earliest cited section, 'read' of the latest; rows citing one section were filed and read in it; rows citing none were registered before the book's section stamps began (September) and carry the register's own status text. These are dates as written in the archive, not independent launch or pre-outcome registration records. The table has 126 dated earliest and 140 dated latest entries. Register rows 151–179 are outside this table; all 29 carry dated status markers. Rows 150, 151 and 156 contain chronology conflicts or unresolved clock order, and retrospective analyses remain retrospective. See `bets.json` → `evidence_corrections.chronology_eligibility_and_difficulty`.
 
 | # | row | status | bar / read (as registered) | sections | filed | read |
 |---|---|---|---|---|---|---|
@@ -724,7 +777,7 @@ Regenerated from runs/ledger/bets.json (150 rows) by runs/lib/prereg_log.py. 'fi
 Sources: runs/ledger/bets.json (104 rows), runs/STATE.md, runs/fork-composite/journal.jsonl (3,326 lines), the book §§165–333, runs/ledger/kaggle-submissions.json, runs/ledger/timeline.json. W = the runner's writeup draft (PAPER-2026-10-24-WRITEUP-DRAFT.md); D5 = PAPER-2026-10-22-DRAFT5.md. Draft 6 (PAPER-2026-10-25-DRAFT6.md) was corrected against this audit on 10-25.
 
 ## Load-bearing claims found WRONG or UNSUPPORTED (the full table is in the subagent transcript; these are the ones that change the paper)
-1. THESIS WORDING. "Exactly one channel works — verified facts written by the model itself." The positive is the model's own UNVERIFIED v1 cross-game cards (B1b). The verified-claim card variant (A1 card-v2) read +1.2 [−9.2, +11.8] against the v1 half = null. The within-game verified-claims transfer measurement (claims verified on L1–2 hold on later levels 39–82%, median 63%) was an offline read never delivered (card v3 unflown). The effect is UNRESOLVED-POSITIVE (interval crosses zero). "Early in the user turn" holds (T2: user 0.38 vs assistant 0.24 TVD). → Write: "the model's own written same-game observations, early in the user turn."
+1. THESIS WORDING. The historical draft's “exactly one channel works” is superseded by the corrected primary estimates in Part IIb. B1b is an early cross-day read, not a same-day pooled estimate. The verified-claim card variant (A1 card-v2) read +1.2 [−9.2,+11.8] against the v1 half. The later archive replay counts 9,040 claims held and 3,813 failed on tested later levels, with 4,198 more lacking a later level or test; the resulting 70.3% is conditional on tested claims and does not measure action uptake or memory utility. The user-turn versus assistant-turn comparison (0.38 versus 0.24 TVD) remains exploratory, with a non-neutral placebo, rather than a placement law.
 2. "+2.3 ± 2.3 hidden" → the register erratum (§192.A(2)): B1b healthy mean 27.31 vs the copies' 25.77 = +1.5 ± 2.3 (an s.e., not an interval), NOT ESTABLISHED. The +2.3 compared three B1b draws with our own three clone draws (mean 25.0).
 3. "77 pre-registered paired experiments" → no source. Register 104 rows; 24 never read; ≈60 arm-vs-control reads; the book's own count was 55 on 10-21 (§269).
 4. "−8.6 hidden (B1d)" / "seeded manuals cost 6–8.6" → B1d −8.61 was a PUBLIC pod read vs B1b (levels/25), no hidden draw; DISCOUNTED 2026-10-11 to host .30 stream starvation ("the seeds did nothing", slot-1 218 vs 219). P3 manuals −6 is a null (up 8/down 9/tied 3).
@@ -946,11 +999,11 @@ Every mirror dated before 2026-10-25, and `snapshots/`, is APFS-compressed in pl
 
 
 # Appendix G. Data availability
-- Register: runs/ledger/bets.json (179 rows) and the pre-registration log (Appendix B, with the bar text per row). The operator journal is internal; every claim's bar and read are in the log.
-- Harness patch (v39 base + v41 allocation + v42 provenance), instruments (runs/lib: rhae_pair_read.py, pair_cap_read.py, thinking_signature.py, failure_read.py, wm_replay_probe.py, paper_figures_v7.py), probe outputs (runs/field/ours/probe/*.jsonl, 23-cell transition set included) and the per-game benchmark.json of every pair and read are released with the flown notebook franzen-b1b (code MIT, data CC BY 4.0). Full request traces (≈ 100 GB) on request.
-- The notes corpus: about twenty thousand self-written notes (11,875 cleared-level notes by the open model over 256 game-levels, 407 by GPT-6.1 Sol, the rest stuck-level notes and other families), each with its game, level, kind and the run it came from (runs/field/pod-mirror/*/cross_game_cards.jsonl and runs/field/local-reads/*/cross_game_cards.jsonl), released with the register under the same licence as the data (CC BY 4.0); the writer-consistency read (Part IIb §2b) is computed from it and is reproducible from the files.
+- Register: `register/bets.json` preserves 179 historical entries and adds `evidence_corrections` for current claims. Appendix B is a section-date index, not independent preregistration proof.
+- Harness patches, instruments, saved replay outputs and per-game benchmark exports are released with the flown notebook (code MIT, data CC BY 4.0). Full request traces are not released; primary request traces and delivered-note payloads were unavailable to the integrated audit. Terra prediction inputs and the five-game Sol cold source are also missing.
+- The notes corpus retains game, level, kind and source run. The primary grounding audit covers 741 cleared and 178 stuck notes. The post-hoc similarity comparisons use 11,087 eligible notes in other mirrors, 741 own-note-arm notes and 333 selected Sol notes; these denominators are not interchangeable with raw corpus counts. The primary note-action audit does not establish which rendered lines reached another game.
 - Kaggle: the hidden draws, their submission IDs and classes are listed in Appendix H.
-- Compute and its prices. The campaign ran on rented GPUs (RunPod, one RTX PRO 6000 per pod; the pods ledger runs/ledger/pods.csv lists each pod with its hours and cost through 10-17) and metered API calls (OpenRouter) plus Kaggle's free GPU quota; the two providers' invoice totals are available on request. What a unit of evidence costs here is measured: a 25-game one-pass pair ≈ $25 and resolves 5 to 7 RHAE; four passes ≈ $60 and resolve 2.3 (measured 10-29); resolution scales as 1/√passes; the format question was declined at seven pairs (≈ $170) for a 95% exclusion; a screen places a new model above or below the floor for ≈ $10 and an hour. The contemplated training climb was costed at $1,300 to $8,000 (PLAN-2026-10-20) and not flown by the campaign's own rule (row 51, 'unread by decision, not by budget').
+- Compute and prices. The campaign used rented GPUs, metered API calls and Kaggle's free quota. Register prices and provider usage are approximate provenance, not reconciled per-arm invoices. Exact primary launch settings are unavailable. Archived action-associated and session token counters are separate, zero-filled input fields cannot establish zero usage, and neither counter is a billable total. The uncapped budget comparison retains 11 stopped plays at observed scores (+35.737914); zeroing them is a +17.572397 sensitivity. Historical training cost estimates are not evidence of paid work performed for these corrections; no paid calls were made for the corrections.
 
 # Appendix H. The hidden draws
 # The hidden draws and the kernel (final, 2026-11-02)
