@@ -14,8 +14,8 @@ def secs(r):
     return out
 def key(s):
     m=re.match(r'(\d+)([a-z]?)', s); return (int(m.group(1)), m.group(2))
-lines=["# Appendix: pre-registration log (register row → the book sections that filed and read it, with the sections' own stamps)","",
-       f"Regenerated from runs/ledger/bets.json ({len(rows)} rows) by runs/lib/prereg_log.py. 'filed' is the stamp of the earliest cited section, 'read' of the latest; rows citing one section were filed and read in it; rows citing none were registered before the book's section stamps began (September) and carry the register's own status text.","",
+lines=["# Appendix: archive section-date index (register row → cited book sections and their stamps)","",
+       f"Regenerated from runs/ledger/bets.json ({len(rows)} rows) by runs/lib/prereg_log.py. 'filed' is the stamp of the earliest cited section, 'read' of the latest; rows citing one section were filed and read in it; rows citing none were registered before the book's section stamps began (September) and carry the register's own status text. These dates are archive statements, not independent launch or pre-outcome registration records; see evidence_corrections for chronology limits.","",
        "| # | row | status | bar / read (as registered) | sections | filed | read |","|---|---|---|---|---|---|---|"]
 def c(x): return str(x).replace('|','\\|').replace('\n',' ')
 for i,r in enumerate(rows,1):

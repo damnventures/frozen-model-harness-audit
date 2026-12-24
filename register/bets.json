@@ -1,5 +1,5 @@
 {
- "_note": "Curated by the composer; the board (runs/lib/board.py) renders it beside what it computes from run files. One entry per bet. status: running | passed | missed | void | closed | lab | parked | flown.",
+ "_note": "Curated by the composer; the board (runs/lib/board.py) renders it beside what it computes from run files. One entry per bet. status: running | passed | missed | void | closed | lab | parked | flown. Historical entries are preserved as filed and do not independently establish preregistration; use evidence_corrections for current manuscript claims and scope.",
  "target": "Board 40 by the 2026-11-02 code deadline (final two picked 11-01; paper 11-08). Live board 10-24: Tufa 68.91, Chen 68.21, eleven teams at 40+, 20 at 35+, Franzen 38.85; our best draw 30.07, off the first page. The flown form (B1b v2 from 10-25) draws 27 ± 3 per healthy hidden run; two of five draws were 0.0 from a kernel defect (rerun flag dropped), fixed 10-24. READ AND CLOSED: every in-context lever (cards +1 to +3 taken; rulebook lift 1.54 vs bar 2.0; verified rules 0.39 vs null 0.31; context cut −36; FP8 PLE −14% serve; compaction, diet, notices, ledgers null or harmful); training lane two rounds (replay 2/23 at rank 64 with thinking, 0/23 otherwise; play 92 and 83 vs 98 — mechanism moves, board does not); open-teacher screen (no open model deeper than Flash-Next); no stronger open model fits the 96 GB box (market 10-24). NEVER READ, measured elsewhere: lordhansolo's vLLM NVFP4 + MTP-head profile at full context (job-wide 933 vs our 588 tok/s = 1.59x → +3 to +6 hidden at elasticity 0.2–0.36); speculative steps 3/4/5 ($5); the 30-s tool-timeout repair (+1); submission hour (366 vs 616 tok/s by hour, $0). Sum if all land: mean 34–35, best of eight draws ≈ 40 on the board; final (private) ≈ mean + 2. Gold 38+ needs 4x tokens per game or a stronger model.",
  "spend": {
   "pod_line_usd": 250,
@@ -1756,5 +1756,172 @@
    "fixture": "--fixture (moving-pixel game, mock model with the correct predictor): 'heldout_exact 20/20 cell_acc 1.000 baseline_nothing 0/20' (2026-10-14, §224.F)",
    "read": "pending: flash arm 24 cells, opus arm 5 cells"
   }
- ]
+ ],
+ "evidence_corrections": {
+  "date": "2026-12-24",
+  "source": {
+   "integrated_audit": "cultured-computer/research#371",
+   "integrated_audit_head": "6f2fe86dba01bf45193e451fd55ae851a064311d",
+   "archive_revision": "734a5ddfb5e870bad89543d5f761b3195c13be4c",
+   "historical_bet_entries_modified": false
+  },
+  "primary_note_effect": {
+   "scope": "25 observed games, two same-day paired blocks, four arm runs and 400 plays; conditional fixed-roster summaries, not inference to independently initialized memory streams or new days",
+   "equal_block": {
+    "estimate": -1.5796779609655056,
+    "standard_error": 1.35515206152889,
+    "student_t_degrees_of_freedom": 24,
+    "student_t_interval_90": [-3.8981833385876015, 0.7388274166565902],
+    "student_t_interval_95": [-4.376574351542228, 1.2172184296112172],
+    "leave_one_game_out_range": [-2.0274527994669964, -0.9583429725697342],
+    "repeats_retained": [1, 2, 3, 4]
+   },
+   "historical_inverse_variance_same_day": {
+    "estimate": -1.8898772013839402,
+    "standard_error": 1.4423982025,
+    "normal_interval_90": [-4.262411116351109, 0.4826567135832287],
+    "normal_interval_95": [-4.716925729740717, 0.9371713269728368]
+   },
+   "historical_pool_including_cross_day_first_read": {
+    "estimate": -0.21,
+    "standard_error": 1.27,
+    "normal_interval_90": [-2.3, 1.9],
+    "distinction": "Includes the early cross-day read and is not the same-day-only primary comparison"
+   },
+   "criterion": {
+    "registered_conversion": "+4 RHAE and greater than one standard error",
+    "registered_result": "not met",
+    "descriptive_bound": "+2",
+    "descriptive_bound_is_registered_margin": false
+   },
+   "repeat_sensitivity": {
+    "status": "retrospective fixed-roster sensitivity; repeat events overlap and labels differ in entry time, service time and note availability",
+    "equal_block_by_repeat": [4.174471387741061, 1.747617803105954, 1.8084557703800475, -14.049256805089087],
+    "first_three_mean": 2.5768483204090207,
+    "fourth_minus_first_three": -16.626105125498107,
+    "fourth_minus_first_three_leave_one_game_out_range": [-18.138702095860292, -13.219405308804548],
+    "fourth_score_components": {
+     "shared_level_points": -0.34143654814432844,
+     "one_arm_only_level_points": -15.047710867634212,
+     "game_cap_adjustment": 1.339890610689453
+    }
+   }
+  },
+  "secondary_diagnostics": {
+   "note_similarity": {
+    "status": "post hoc; agreement is not accuracy and shared runs or earlier text prevent an isolated reader/writer model attribution",
+    "other_mirrors": {"eligible_notes": 11087, "jaccard": 1.13, "tfidf_cosine": 1.36},
+    "own_note_arms": {"eligible_notes": 741, "jaccard": 1.19, "tfidf_cosine": 1.47},
+    "selected_sol_second_attempts": {"eligible_notes": 333, "jaccard": 2.60, "tfidf_cosine": 3.65}
+   },
+   "matched_replay_records": {
+    "records": 23,
+    "passes": {"sol": 16, "flash_next_no_reasoning": 1, "mimo_no_reasoning": 4},
+    "actual_held_out_denominator_note": "Two records have 18 and 6 held-out transitions; classification uses each actual denominator",
+    "records_with_20_transitions": 21,
+    "passes_on_those_21": {"sol": 14, "flash_next_no_reasoning": 0, "mimo_no_reasoning": 3},
+    "execution_scope": "Saved counts are replayed; model-authored programs and original predictor inputs are not re-executed"
+   },
+   "astra_replay": {
+    "passes": 174,
+    "records": 217,
+    "distinct_cells": 122,
+    "shared_cells": 95,
+    "rescale_to_23_cells": false
+   },
+   "terra": {"registered_passes": 20, "registered_records": 23, "prediction_input_available": false},
+   "offline_factual_transfer": {
+    "held_on_later_test": 9040,
+    "failed_on_later_test": 3813,
+    "without_later_level_or_test": 4198,
+    "scope": "Conditional on claims actually tested later; related claims are pooled and action uptake or memory utility is not estimated"
+   },
+   "frontier_note_effect": {
+    "complete_november_1_pairs": 7,
+    "complete_pair_mean": 1.6815913593,
+    "complete_cold_nonwin_pairs": 2,
+    "cold_nonwin_pair_mean": 55.31546799,
+    "historical_pool": 1.9200680373,
+    "historical_nominal_interval_90": [-8.9301734938, 12.7703095683],
+    "limitations": "Different rosters, overlapping games, follow-up selection and an independence assumption; the five-game cold source is missing"
+   },
+   "handed_rule_scope": "Predictor writing from supplied rules is not a test of applying a verified prose lesson during play"
+  },
+  "resource_scope": {
+    "reference_cap": 158000,
+    "diagnostic_tolerance": 165900,
+    "primary_plays": 400,
+    "primary_session_annotations_above_tolerance": 197,
+    "primary_action_associated_records_above_tolerance": 185,
+    "explicit_reference_control_plays": 75,
+    "reference_session_annotations_above_tolerance": 1,
+    "reference_action_associated_records_above_tolerance": 0,
+    "maximum_session_annotation": 491621,
+    "primary_action_and_session_ratios": {
+     "block_1": {"action_associated": 1.0307937363, "session": 1.0440980922},
+     "block_2": {"action_associated": 0.9527158318, "session": 0.9505985822}
+    },
+    "session_annotations_present": 745,
+    "total_exports": 775,
+    "missing_session_annotations": 30,
+    "missingness_scope": "All missing annotations are MiMo gave-up plays; complete-case session estimates change the roster",
+    "zero_filled_fields": "Final generation and uncached-input fields are zero-filled and cannot establish zero usage",
+    "uncapped_stopped_plays": 11,
+    "uncapped_observed_score_gap": 35.737914286741386,
+    "uncapped_zero_stopped_sensitivity_gap": 17.5723967995355,
+    "configuration_limit": "Exact primary launch settings are unavailable; do not infer a common enforced 158K cap",
+    "cost_limit": "Archived counters are not billable totals. Register prices and provider usage are approximate provenance; per-arm invoices are unavailable",
+    "notebook_limit": "Notebook settings are provenance observations, not the four primary runs' launch configuration"
+   },
+  "note_action_grounding": {
+    "cleared_notes": 741,
+    "stuck_notes": 178,
+    "unique_time_links": {"cleared_blocks": [359, 354], "stuck_blocks": [25, 22]},
+    "unique_proper_suffix_matches": {"cleared_blocks": [348, 344], "stuck_blocks": [23, 21]},
+    "time_ambiguous_cleared_notes": 28,
+    "time_ambiguous_cleared_with_compatible_suffix": 28,
+    "stuck_notes_without_compatible_suffix": 7,
+    "one_second_slack_changes_unique_link_counts": false,
+    "proves": "Source grounding of stored action-category counts at the stated timing and matching scope",
+    "does_not_prove": [
+     "Delivered prompt content or selected note payloads",
+     "Prose correctness or applicability",
+     "Action order or board-state correctness",
+     "That the suffix alone clears the level from reset"
+    ]
+  },
+  "chronology_eligibility_and_difficulty": {
+    "section_table_rows": 150,
+    "dated_earliest": 126,
+    "dated_latest": 140,
+    "later_rows": 29,
+    "later_rows_with_dated_status_markers": 29,
+    "registration_limit": "Dates are archive statements, not independent launch or pre-outcome registration records",
+    "primary_common_clock_compatibility_minutes": [[-47.91, 34.94], [-1304.34, 36.93]],
+    "primary_zero_offset_compatible": true,
+    "row_150": "The approximate three-arm amendment follows the recorded cold start and precedes the note-arm start",
+    "row_151": "The approximate bar follows the recorded launch; preregistration before outcome access is not established",
+    "row_156": "Filing order remains unresolved under the recorded clock interpretations",
+    "mercury_gate": {
+     "control_handed_own_passes": [0, 2, 3],
+     "required_control_band": [6, 10],
+     "treatment_comparison_eligible": false
+    },
+    "difficulty_associations": {
+     "status": "exploratory fixed-roster descriptive associations; leave-one-game ranges are sensitivity, not sampling intervals",
+     "earlier_control_headroom": {"spearman": 0.08560984994228549, "leave_one_game_range": [-0.001304631472458927, 0.1781209221400609]},
+     "median_reference_actions": {"spearman": 0.09157368218545595, "leave_one_game_range": [0.0008699434536755111, 0.23401478903871248]},
+     "total_reference_actions": {"spearman": 0.03616080082278686, "leave_one_game_range": [-0.07914764266250823, 0.11306806094644033]}
+    }
+  },
+  "missing_evidence": [
+   "Primary request traces and delivered-note payloads",
+   "Exact primary per-arm launch settings",
+   "Per-arm billing receipts or reconciled invoices",
+   "Terra prediction inputs and validated rerun environment",
+   "Five-game Sol cold source",
+   "Reset-from-suffix evidence",
+   "Independently initialized memory streams and prespecified new-stream margins"
+  ]
+ }
 }
