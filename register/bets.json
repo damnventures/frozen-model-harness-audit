@@ -1758,16 +1758,27 @@
   }
  ],
  "evidence_corrections": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "source": {
    "integrated_audit": "cultured-computer/research#371",
    "integrated_audit_head": "a2e28066e125d50f5eedc97d8e16051722a1c1b3",
    "archive_revision": "734a5ddfb5e870bad89543d5f761b3195c13be4c",
    "historical_bet_entries_modified": false
   },
+  "inference_loop_scope": {
+   "notebook_path": "notebook/franzen-b1b-v7.ipynb",
+   "note_format": "four-field cards",
+   "write_triggers": ["level clear", "stall"],
+   "cleared_fields": ["GOAL", "CONTROLS", "RULE", "TRAP"],
+   "stall_fields": ["ESTABLISHED", "FAILED", "GOAL IS NOT", "CONTROLS"],
+   "render_rules": ["most recently active game first", "per-level cleared-over-stuck replacement", "character and space limits"],
+   "runtime_score_evaluator_gates_retention": false,
+   "evaluation": "Offline; human-launched runs and human-read score comparisons against controls"
+  },
   "primary_note_effect": {
-   "scope": "25 observed games, two same-day paired blocks, four arm runs and 400 plays; conditional fixed-roster summaries, not inference to independently initialized memory streams or new days",
+   "scope": "Registered three-read and historical three-family pools retain their filed rosters; the retrospective equal-block sensitivity covers 25 observed games, two same-day paired blocks, four arm runs and 400 plays. All are conditional fixed-roster summaries, not inference to independently initialized memory streams or new days",
    "equal_block": {
+    "status": "retrospective sensitivity; report with ordinary rounding and retain all repeats",
     "estimate": -1.5796779609655056,
     "standard_error": 1.35515206152889,
     "student_t_degrees_of_freedom": 24,
@@ -1783,22 +1794,77 @@
     "normal_interval_95": [-4.716925729740717, 0.9371713269728368]
    },
    "historical_pool_including_cross_day_first_read": {
+    "status": "registered historical three-read pooled result",
     "estimate": -0.21,
     "standard_error": 1.27,
     "normal_interval_90": [-2.3, 1.9],
-    "distinction": "Includes the early cross-day read and is not the same-day-only primary comparison"
+    "distinction": "Includes the early cross-day read and is distinct from the same-day-only and equal-block calculations"
+   },
+   "historical_three_family_same_day": {
+    "status": "historical inverse-variance pool using the Qwen same-day result with MiMo and Mercury",
+    "estimate": -0.33,
+    "standard_error": 0.83,
+    "normal_interval_90": [-1.7, 1.0],
+    "component_register_ids": ["cards-same-day-pair", "cards-same-day-pair-3", "mimo-cards-pair-25", "mercury3-cards-25"]
    },
    "criterion": {
     "registered_conversion": "+4 RHAE and greater than one standard error",
     "registered_result": "not met",
-    "descriptive_bound": "+2",
-    "descriptive_bound_is_registered_margin": false
+    "filed_stopping_rule": "If the pooled interval excludes +2, the channel is dead",
+    "filed_stopping_rule_register_id": "cards-fourth-read-conditional",
+    "filed_stopping_rule_result": "+2 excluded; channel closed under the filed rule",
+    "stopping_rule_threshold": "+2",
+    "stopping_rule_is_formal_equivalence_margin": false
+   },
+   "run_start_timing": {
+    "source": "cultured-computer/research#425 export manifest",
+    "historical_row": 134,
+    "historical_register_id": "cards-same-day-pair",
+    "historical_registration_wording_preserved": true,
+    "all_four_export_sha256_match_manifest": true,
+    "exports": {
+     "2026-10-29-carda": {
+      "path": "reads/2026-10-29-carda/benchmark.json",
+      "sha256": "1d065622f66f03468a119a383ef60a6d2a36f14517bd210947668f5c4320a6f0",
+      "start_time": "2026-10-29T05:57:24.155909"
+     },
+     "2026-10-29-cardc": {
+      "path": "reads/2026-10-29-cardc/benchmark.json",
+      "sha256": "5842e4560e5d139435a3c1163dcb331bb02249c5cf304dd3bafec85809bab96e",
+      "start_time": "2026-10-29T01:20:54.321396"
+     },
+     "2026-10-31-carda": {
+      "path": "reads/2026-10-31-carda/benchmark.json",
+      "sha256": "2458e06ace9701d06d470302e8dca0dbc1fbf6df2c0597f9636f162e59a7ec7c",
+      "start_time": "2026-10-30T20:22:20.520868"
+     },
+     "2026-10-31-cardc": {
+      "path": "reads/2026-10-31-cardc/benchmark.json",
+      "sha256": "6b5f8dcc805dbdc281d0bdd1b8e54993c1db66440f823f86a07e1a5c08643c03",
+      "start_time": "2026-10-30T20:26:54.670561"
+     }
+    },
+    "october_29_start_delta": "4h36m29.834513s",
+    "october_29_start_delta_seconds": 16589.834513,
+    "first_block_fourth_repeat_calendar_time_check": {
+     "two_to_four_hour_window_count": 25,
+     "windows_sharing_calendar_time": 0
+    },
+    "pod_create_logs_available": false,
+    "qualification": "The exported benchmark run starts for the 2026-10-29 block are 4h36m29.834513s apart, so the preserved historical phrase 'two pods launched the same hour' must not be read as a measured same-hour run-start claim. Benchmark start times are not pod-create logs; same-hour pod creation requires separate pod-create logs and remains unverified.",
+    "effect_estimates_standard_errors_and_intervals_changed": false
    },
    "repeat_sensitivity": {
     "status": "retrospective fixed-roster sensitivity; repeat events overlap and labels differ in entry time, service time and note availability",
     "equal_block_by_repeat": [4.174471387741061, 1.747617803105954, 1.8084557703800475, -14.049256805089087],
     "first_three_mean": 2.5768483204090207,
     "fourth_minus_first_three": -16.626105125498107,
+    "fourth_repeat_action_generated_tokens": {
+     "note_arm": 8097560,
+     "control": 10036846,
+     "observed_fraction_fewer": 0.193216673843556,
+     "scope": "Both same-day blocks; action-associated generated tokens, separate from session annotations and billing; scheduling, service time and note availability confound the comparison"
+    },
     "fourth_minus_first_three_leave_one_game_out_range": [-18.138702095860292, -13.219405308804548],
     "fourth_score_components": {
      "shared_level_points": -0.34143654814432844,
@@ -1887,6 +1953,8 @@
     "reference_cap": 158000,
     "diagnostic_tolerance": 165900,
     "primary_plays": 400,
+    "primary_session_annotation_observed_average_per_play": 179752.6275,
+    "observed_session_average_is_launch_cap": false,
     "primary_session_annotations_above_tolerance": 197,
     "primary_action_associated_records_above_tolerance": 185,
     "explicit_reference_control_plays": 75,
@@ -1896,6 +1964,49 @@
     "primary_action_and_session_ratios": {
      "block_1": {"action_associated": 1.0307937363, "session": 1.0440980922},
      "block_2": {"action_associated": 0.9527158318, "session": 0.9505985822}
+    },
+    "flash_next_rhae_elasticities": {
+     "scope": "Flash-Next same-day budget studies only",
+     "cut_0_54x": {
+      "estimate": 1.01,
+      "register_id": "budget-pair-half-sameday",
+      "score_contrast": -19.25,
+      "filed_score_band": [-25.0, -8.0],
+      "score_contrast_within_filed_band": true,
+      "filed_elasticity_band": [0.6, 1.4],
+      "elasticity_point_within_filed_band": true
+     },
+     "increase_1_7x_first": {
+      "estimate": 0.83,
+      "raw_archive_estimate": 0.82498,
+      "interval_90": [0.63, 1.01],
+      "register_id": "budget-pair-2x",
+      "score_contrast": 19.25,
+      "filed_score_band": [8.3, 26.5],
+      "score_contrast_within_filed_band": true,
+      "filed_elasticity_band": [0.3, 0.8],
+      "elasticity_point_within_filed_band": false,
+      "interval_90_overlaps_elasticity_band": true
+     },
+     "increase_1_7x_replication": {
+      "estimate": 0.48,
+      "register_id": "budget-pair-2x-replication",
+      "observed_session_token_ratio": 1.7663791613811506,
+      "score_contrast": 13.04,
+      "filed_score_band": [8.3, 26.5],
+      "score_contrast_within_filed_band": true,
+      "filed_elasticity_band": [0.3, 0.8],
+      "elasticity_point_within_filed_band": true
+     },
+     "increase_3_7x_uncapped": {"estimate": 0.53, "interval_90": [0.37, 0.75], "register_id": "budget-pair-same-day"}
+    },
+    "second_model_budget_doubling_limits": {
+     "mercury_action_generated_mean": 147868,
+     "mercury_action_generated_maximum": 157976,
+     "mercury_register_id": "budget-pair-mercury-2x",
+     "mimo_analyzer_failure_games": 13,
+     "mimo_register_id": "mimo-budget-pair-2x",
+     "interpretation": "Neither second-model doubling run tests the Flash-Next elasticity result"
     },
     "session_annotations_present": 745,
     "total_exports": 775,

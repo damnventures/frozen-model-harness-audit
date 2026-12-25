@@ -1,6 +1,8 @@
 """Rewrite every register count in the paper texts from bets.json: N rows, M with a verdict. Run at the freeze."""
-import json,re
-R='/Users/vanya/work/arc'; rows=json.load(open(f'{R}/runs/ledger/bets.json'))['bets']; N=len(rows)
+import json,re,os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+rows=json.load(open(os.path.join(ROOT,'register','bets.json')))['bets']; N=len(rows)
+R='/Users/vanya/work/arc'
 # A row is READ when a run produced its number (a MISS, NULL, VOID, PASS, CONVERTS, or a measured value). Rows parked,
 # held, registered, filed, running, or closed without a run are not. The list is explicit so the count is reproducible;
 # Appendix A marks these rows.

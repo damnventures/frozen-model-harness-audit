@@ -11,6 +11,6 @@ Assembled 2026-11-08 by runs/lib/build_release.py from the campaign tree (no his
 - reads/: benchmark.json of every pod mirror (110 runs) and every hosted read; the per-game RHAE every pair number is computed from.
 
 Files above GitHub's size limit are not in this tree and are published as release assets:
-- runs/field/ours/probe/transitions-3.jsonl (503 MB)
+- `transitions-3.jsonl` (503 MB release asset; pass its path via `--transitions`)
 
 Not released: the operator journal, plans, internal records and full request traces. The integrated audit could not use primary request traces, exact primary launch settings, per-arm invoices, Terra prediction inputs, the five-game Sol cold source, delivered-note payloads or reset-from-suffix evidence because they were unavailable. Raw historical exports and bet entries are unchanged by the evidence corrections.
