@@ -1794,6 +1794,44 @@
     "descriptive_bound": "+2",
     "descriptive_bound_is_registered_margin": false
    },
+   "run_start_timing": {
+    "source": "cultured-computer/research#425 export manifest",
+    "historical_row": 134,
+    "historical_register_id": "cards-same-day-pair",
+    "historical_registration_wording_preserved": true,
+    "all_four_export_sha256_match_manifest": true,
+    "exports": {
+     "2026-10-29-carda": {
+      "path": "reads/2026-10-29-carda/benchmark.json",
+      "sha256": "1d065622f66f03468a119a383ef60a6d2a36f14517bd210947668f5c4320a6f0",
+      "start_time": "2026-10-29T05:57:24.155909"
+     },
+     "2026-10-29-cardc": {
+      "path": "reads/2026-10-29-cardc/benchmark.json",
+      "sha256": "5842e4560e5d139435a3c1163dcb331bb02249c5cf304dd3bafec85809bab96e",
+      "start_time": "2026-10-29T01:20:54.321396"
+     },
+     "2026-10-31-carda": {
+      "path": "reads/2026-10-31-carda/benchmark.json",
+      "sha256": "2458e06ace9701d06d470302e8dca0dbc1fbf6df2c0597f9636f162e59a7ec7c",
+      "start_time": "2026-10-30T20:22:20.520868"
+     },
+     "2026-10-31-cardc": {
+      "path": "reads/2026-10-31-cardc/benchmark.json",
+      "sha256": "6b5f8dcc805dbdc281d0bdd1b8e54993c1db66440f823f86a07e1a5c08643c03",
+      "start_time": "2026-10-30T20:26:54.670561"
+     }
+    },
+    "october_29_start_delta": "4h36m29.834513s",
+    "october_29_start_delta_seconds": 16589.834513,
+    "first_block_fourth_repeat_calendar_time_check": {
+     "two_to_four_hour_window_count": 25,
+     "windows_sharing_calendar_time": 0
+    },
+    "pod_create_logs_available": false,
+    "qualification": "The exported benchmark run starts for the 2026-10-29 block are 4h36m29.834513s apart, so the preserved historical phrase 'two pods launched the same hour' must not be read as a measured same-hour run-start claim. Benchmark start times are not pod-create logs; same-hour pod creation requires separate pod-create logs and remains unverified.",
+    "effect_estimates_standard_errors_and_intervals_changed": false
+   },
    "repeat_sensitivity": {
     "status": "retrospective fixed-roster sensitivity; repeat events overlap and labels differ in entry time, service time and note availability",
     "equal_block_by_repeat": [4.174471387741061, 1.747617803105954, 1.8084557703800475, -14.049256805089087],
