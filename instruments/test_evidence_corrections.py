@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / "register" / "bets.json").read_text())
 corrections = data["evidence_corrections"]
 assert len(data["bets"]) == 179
-assert corrections["source"]["integrated_audit_head"] == "a2e28066e125d50f5eedc97d8e16051722a1c1b3"
+assert corrections["source"]["integrated_audit"] == "damnventures/frozen-model-harness-audit"
+assert corrections["source"]["integrated_audit_head"] == "a3b6276005edd2ef1ddc72767ebdb2dc3477a9eb"
 assert corrections["source"]["historical_bet_entries_modified"] is False
 
 loop = corrections["inference_loop_scope"]

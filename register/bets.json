@@ -1760,8 +1760,8 @@
  "evidence_corrections": {
   "date": "2026-12-25",
   "source": {
-   "integrated_audit": "cultured-computer/research#371",
-   "integrated_audit_head": "a2e28066e125d50f5eedc97d8e16051722a1c1b3",
+   "integrated_audit": "damnventures/frozen-model-harness-audit",
+   "integrated_audit_head": "a3b6276005edd2ef1ddc72767ebdb2dc3477a9eb",
    "archive_revision": "734a5ddfb5e870bad89543d5f761b3195c13be4c",
    "historical_bet_entries_modified": false
   },
@@ -1817,7 +1817,7 @@
     "stopping_rule_is_formal_equivalence_margin": false
    },
    "run_start_timing": {
-    "source": "cultured-computer/research#425 export manifest",
+    "source": "public correction record and digest-pinned exports in this repository",
     "historical_row": 134,
     "historical_register_id": "cards-same-day-pair",
     "historical_registration_wording_preserved": true,

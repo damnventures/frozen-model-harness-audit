@@ -1,6 +1,6 @@
 # Machinery for Automated In-Context Continual Learning Through Notes: Evidence-Corrected Companion
 ## Companion document to the ARC Prize 2026 Paper Track entry (aligned evidence corrections, 2026-12-25)
-*Part I is the 1,500-word-maximum writeup. Parts II and III carry the corrected long-form interpretation. Appendices A to H preserve the historical campaign record; their dates and read fields are not independent preregistration proof. Current claims and scope are anchored to `register/bets.json` → `evidence_corrections` and Research PR #371 at `a2e28066e125d50f5eedc97d8e16051722a1c1b3`. Licence: MIT for code, CC BY 4.0 for documents, data and figures.*
+*Part I is the 1,500-word-maximum writeup. Parts II and III carry the corrected long-form interpretation. Appendices A to H preserve the historical campaign record; their dates and read fields are not independent preregistration proof. Current claims and scope are anchored to `register/bets.json` → `evidence_corrections` at public baseline `a3b6276005edd2ef1ddc72767ebdb2dc3477a9eb` and the digest-pinned raw exports in this repository. Licence: MIT for code, CC BY 4.0 for documents, data and figures.*
 
 # Part I. The writeup
 
@@ -201,7 +201,7 @@ Claims are limited to the corrected fixed-roster note contrasts, source-groundin
 
 
 # Part IIb. The notes channel and archive evidence audits
-*Aligned 2026-12-25 from Research PR #371 at `a2e28066e125d50f5eedc97d8e16051722a1c1b3`, including #372 and the run-start correction in #425. Archive calculations replay revision `734a5ddfb5e870bad89543d5f761b3195c13be4c`. Raw exports and historical bet entries are unchanged. The registered +4 conversion criterion and the filed +2 stopping-rule interpretation are distinct; +2 was not a formal equivalence margin.*
+*Aligned 2026-12-25 with the public correction record in `register/bets.json` → `evidence_corrections` at baseline `a3b6276005edd2ef1ddc72767ebdb2dc3477a9eb`. Archive calculations replay revision `734a5ddfb5e870bad89543d5f761b3195c13be4c`. Raw exports and historical bet entries are unchanged. The registered +4 conversion criterion and the filed +2 stopping-rule interpretation are distinct; +2 was not a formal equivalence margin.*
 
 ## 1. Registered pooled result and retrospective estimands
 
@@ -216,7 +216,7 @@ The registered historical analysis is the inverse-variance pool of three four-pa
 
 The individual same-day block means are −0.30 (SE 2.34) and −2.86 (SE 1.83). The equal-block leave-one-game-out range is [−2.03,−0.96]. The registered conversion bar was +4 RHAE and greater than one standard error; it was not met. The separately filed stopping rule said that if the pooled interval excluded +2, the channel was dead. That rule closed the channel; +2 was not a prospectively frozen equivalence margin. Secondary one-pass Mercury and MiMo reads (+0.61, SE 1.16; −0.14, SE 2.06) enter the three-family pool, not the registered three-read pool.
 
-**Measured timing qualification (research#425).** Historical row 134's phrase “two pods launched the same hour” is preserved in Appendix A. The released run-start fields are `2026-10-29T05:57:24.155909` for `reads/2026-10-29-carda/benchmark.json` and `2026-10-29T01:20:54.321396` for `reads/2026-10-29-cardc/benchmark.json`, a difference of **4h36m29.834513s**. All four primary export SHA-256 values match the research#425 manifest, which reports **0/25** first-block fourth-repeat two-to-four-hour windows sharing calendar time. These benchmark starts are not pod-create logs; a same-hour pod-creation claim requires those separate logs and remains unverified. The same-day block assignment and all effect estimates, standard errors and intervals are unchanged.
+**Measured timing qualification (public export digests).** Historical row 134's phrase “two pods launched the same hour” is preserved in Appendix A. The released run-start fields are `2026-10-29T05:57:24.155909` for `reads/2026-10-29-carda/benchmark.json` and `2026-10-29T01:20:54.321396` for `reads/2026-10-29-cardc/benchmark.json`, a difference of **4h36m29.834513s**. All four primary export SHA-256 values match the entries in `register/bets.json` → `evidence_corrections.run_start_timing`, which records **0/25** first-block fourth-repeat two-to-four-hour windows sharing calendar time. These benchmark starts are not pod-create logs; a same-hour pod-creation claim requires those separate logs and remains unverified. The same-day block assignment and all effect estimates, standard errors and intervals are unchanged.
 
 ## 2. Early mixed variants and candidate availability (historical)
 
