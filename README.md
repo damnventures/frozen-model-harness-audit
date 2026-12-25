@@ -2,7 +2,7 @@
 
 A loop that tests the note and the reader before trusting either, archived on ARC-AGI-3. Entry to the ARC Prize 2026 Paper Track (Kaggle), Cultured Computer, November 2026; evidence corrections applied December 2026.
 
-Handed structure can multiply a frontier model's ARC-AGI-3 score. This audit asks what it does for a frozen open model (Qwen3.8-Flash-Next, W4A16) offline on one 96 GB GPU in the public Duck/Franzen harness. The primary fixed-roster, equal-block note effect is −1.579678 RHAE over 25 games and two same-day blocks, with all four repeats retained. Historical weighted pools, exploratory diagnostics, resource counters and register chronology are separately scoped in the manuscript and `register/bets.json` under `evidence_corrections`.
+Handed structure can multiply a frontier model's ARC-AGI-3 score. This audit asks what it does for a frozen open model (Qwen3.8-Flash-Next, W4A16) offline on one 96 GB GPU in the public Duck/Franzen harness. The registered three-read note pool is −0.21 ± 1.27 RHAE (90% [−2.3,+1.9]); the three-family same-day pool is −0.33 [−1.7,+1.0]. The equal-block analysis is a rounded retrospective sensitivity with all four repeats retained. Flash-Next budget elasticities, seeded note similarity, replay diagnostics, resource counters and register chronology are separately scoped in the manuscript and `register/bets.json` under `evidence_corrections`.
 
 ## What is here
 
@@ -18,7 +18,7 @@ Handed structure can multiply a frontier model's ARC-AGI-3 score. This audit ask
 
 ## Reproduce a number
 
-A pair read: `python3 instruments/rhae_pair_read.py reads/<arm mirror> reads/<control mirror>` prints the historical paired RHAE difference with its standard error. The corrected primary equal-block and weighted-pool values are recorded in `register/bets.json` under `evidence_corrections.primary_note_effect`. The capability probe: download `transitions-3.jsonl` from the release, then `python3 instruments/wm_replay_probe.py --help`. The writer read: `python3 instruments/writer_consistency_read.py reads/<mirror> [reads/<mirror> ...]` over the `cross_game_cards.jsonl` files released beside each mirror's `benchmark.json`; `bash instruments/writer_consistency_paper.sh` prints the historical similarity reads from the exact sets. Bracketed tags map through `register/tag-map.json` to historical rows; the correction object controls their current interpretation.
+A pair read: `python3 instruments/rhae_pair_read.py reads/<arm mirror> reads/<control mirror>` prints the historical paired RHAE difference with its standard error. The registered pools, three-family result and retrospective equal-block sensitivity are recorded in `register/bets.json` under `evidence_corrections.primary_note_effect`. The capability probe: download `transitions-3.jsonl` from the release, then `python3 instruments/wm_replay_probe.py --help`. The writer read: `python3 instruments/writer_consistency_read.py reads/<mirror> [reads/<mirror> ...]` over the `cross_game_cards.jsonl` files released beside each mirror's `benchmark.json`; `bash instruments/writer_consistency_paper.sh` prints the historical similarity reads from the exact sets. Bracketed tags map through `register/tag-map.json` to historical rows; the correction object controls their current interpretation.
 
 ## Licence
 
