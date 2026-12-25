@@ -1765,6 +1765,16 @@
    "archive_revision": "734a5ddfb5e870bad89543d5f761b3195c13be4c",
    "historical_bet_entries_modified": false
   },
+  "inference_loop_scope": {
+   "notebook_path": "notebook/franzen-b1b-v7.ipynb",
+   "note_format": "four-field cards",
+   "write_triggers": ["level clear", "stall"],
+   "cleared_fields": ["GOAL", "CONTROLS", "RULE", "TRAP"],
+   "stall_fields": ["ESTABLISHED", "FAILED", "GOAL IS NOT", "CONTROLS"],
+   "render_rules": ["most recently active game first", "per-level cleared-over-stuck replacement", "character and space limits"],
+   "runtime_score_evaluator_gates_retention": false,
+   "evaluation": "Offline; human-launched runs and human-read score comparisons against controls"
+  },
   "primary_note_effect": {
    "scope": "Registered three-read and historical three-family pools retain their filed rosters; the retrospective equal-block sensitivity covers 25 observed games, two same-day paired blocks, four arm runs and 400 plays. All are conditional fixed-roster summaries, not inference to independently initialized memory streams or new days",
    "equal_block": {
@@ -1957,9 +1967,37 @@
     },
     "flash_next_rhae_elasticities": {
      "scope": "Flash-Next same-day budget studies only",
-     "cut_0_54x": {"estimate": 1.01, "register_id": "budget-pair-half-sameday"},
-     "increase_1_7x_first": {"estimate": 0.83, "interval_90": [0.63, 1.01], "register_id": "budget-pair-2x"},
-     "increase_1_7x_replication": {"estimate": 0.48, "register_id": "budget-pair-2x-replication"},
+     "cut_0_54x": {
+      "estimate": 1.01,
+      "register_id": "budget-pair-half-sameday",
+      "score_contrast": -19.25,
+      "filed_score_band": [-25.0, -8.0],
+      "score_contrast_within_filed_band": true,
+      "filed_elasticity_band": [0.6, 1.4],
+      "elasticity_point_within_filed_band": true
+     },
+     "increase_1_7x_first": {
+      "estimate": 0.83,
+      "raw_archive_estimate": 0.82498,
+      "interval_90": [0.63, 1.01],
+      "register_id": "budget-pair-2x",
+      "score_contrast": 19.25,
+      "filed_score_band": [8.3, 26.5],
+      "score_contrast_within_filed_band": true,
+      "filed_elasticity_band": [0.3, 0.8],
+      "elasticity_point_within_filed_band": false,
+      "interval_90_overlaps_elasticity_band": true
+     },
+     "increase_1_7x_replication": {
+      "estimate": 0.48,
+      "register_id": "budget-pair-2x-replication",
+      "observed_session_token_ratio": 1.7663791613811506,
+      "score_contrast": 13.04,
+      "filed_score_band": [8.3, 26.5],
+      "score_contrast_within_filed_band": true,
+      "filed_elasticity_band": [0.3, 0.8],
+      "elasticity_point_within_filed_band": true
+     },
      "increase_3_7x_uncapped": {"estimate": 0.53, "interval_90": [0.37, 0.75], "register_id": "budget-pair-same-day"}
     },
     "second_model_budget_doubling_limits": {

@@ -43,15 +43,15 @@ def figure(size, with_title):
     og, ol = matrix(oc, "tu93", 3, 4); sg, sl = matrix(sc, "su15", 3, 4)
     fig = plt.figure(figsize=size, dpi=100); fig.patch.set_facecolor(BG); ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off")
     if with_title:
-        ax.text(0.04, 0.94, "Improving a Frozen Model's In-Context Learning: No Human, No Overfitting", color="white", fontsize=27, fontweight="bold", va="top")
-        ax.text(0.04, 0.865, "A loop that tests the note and the reader before trusting either, pre-registered on ARC-AGI-3 · 179 experiments · one frozen open model", color=MINT, fontsize=14.5, va="top")
+        ax.text(0.04, 0.94, "Machinery for Automated In-Context Continual Learning Through Notes", color="white", fontsize=27, fontweight="bold", va="top")
+        ax.text(0.04, 0.865, "Automatic inference-time note writing, with offline evaluation on ARC-AGI-3 · 179 register entries · one frozen open model", color=MINT, fontsize=14.5, va="top")
         top, h = 0.70, 0.52; fs = 8.6
     else:
         ax.text(0.04, 0.955, "The writer test: ask for the same note twice, in separate runs, and compare", color="white", fontsize=14, fontweight="bold", va="top")
         top, h = 0.80, 0.60; fs = 7.6
     draw(ax, og, "Open model (Qwen3.8-Flash-Next), game tu93", "the same level, three separate runs: 1.1 to 1.4× as alike as its notes for other levels", 0.075, top - h, 0.40, h, fs, ["run 1", "run 2", "run 3"])
     draw(ax, sg, "Top model (GPT-6.1 Sol), game su15", "a cold attempt, then two second attempts with that note in view: 2.6 to 3.7×", 0.565, top - h, 0.40, h, fs, ["cold", "re-reads its note", "re-reads a rewrite"])
-    foot = "Each tile: the first words of a real note's goal line, coloured by its first content word. Below the line the model does not carry even its own note forward; above it, it does."
+    foot = "Each tile: the first words of a real note's goal line, coloured by its first content word. Post-hoc similarity; Sol's seeded second attempts do not establish independent writer generalisation."
     ax.text(0.04, 0.035, foot, color=SAGE, fontsize=9.2 if with_title else 8.4, va="bottom")
     return fig
 figure((11.2, 5.6), False).savefig(f"{OUT}/card.png", dpi=100, facecolor=BG); plt.close()

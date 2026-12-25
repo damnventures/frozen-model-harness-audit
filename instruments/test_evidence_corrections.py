@@ -11,6 +11,18 @@ assert len(data["bets"]) == 179
 assert corrections["source"]["integrated_audit_head"] == "a2e28066e125d50f5eedc97d8e16051722a1c1b3"
 assert corrections["source"]["historical_bet_entries_modified"] is False
 
+loop = corrections["inference_loop_scope"]
+assert loop["note_format"] == "four-field cards"
+assert loop["write_triggers"] == ["level clear", "stall"]
+assert loop["runtime_score_evaluator_gates_retention"] is False
+assert loop["evaluation"].startswith("Offline; human-launched")
+notebook = (ROOT / loop["notebook_path"]).read_text()
+for field in loop["cleared_fields"] + loop["stall_fields"]:
+    assert field in notebook, field
+assert "most recently active first" in notebook
+assert "a cleared card replaces a stuck one for the same level" in notebook
+assert "more games omitted for space" in notebook
+
 primary = corrections["primary_note_effect"]
 equal = primary["equal_block"]
 repeats = primary["repeat_sensitivity"]["equal_block_by_repeat"]
@@ -112,12 +124,32 @@ assert math.isclose(resources["uncapped_zero_stopped_sensitivity_gap"], 17.57239
 assert resources["observed_session_average_is_launch_cap"] is False
 elasticities = resources["flash_next_rhae_elasticities"]
 assert elasticities["scope"].startswith("Flash-Next")
+for name in ("cut_0_54x", "increase_1_7x_first", "increase_1_7x_replication"):
+    result = elasticities[name]
+    assert result["filed_score_band"][0] <= result["score_contrast"] <= result["filed_score_band"][1], name
+    assert result["score_contrast_within_filed_band"] is True, name
+first_day = elasticities["increase_1_7x_first"]
+assert first_day["estimate"] == 0.83
+assert first_day["raw_archive_estimate"] == 0.82498
+assert first_day["interval_90"] == [0.63, 1.01]
+assert first_day["filed_elasticity_band"] == [0.3, 0.8]
+assert first_day["elasticity_point_within_filed_band"] is False
+assert first_day["raw_archive_estimate"] > first_day["filed_elasticity_band"][1]
+assert first_day["interval_90"][0] <= first_day["filed_elasticity_band"][1]
+assert first_day["interval_90_overlaps_elasticity_band"] is True
+second_day = elasticities["increase_1_7x_replication"]
+assert second_day["estimate"] == 0.48
+assert second_day["filed_elasticity_band"][0] <= second_day["estimate"] <= second_day["filed_elasticity_band"][1]
+assert second_day["elasticity_point_within_filed_band"] is True
 assert elasticities["cut_0_54x"]["estimate"] == 1.01
-assert elasticities["increase_1_7x_first"]["estimate"] == 0.83
-assert elasticities["increase_1_7x_first"]["interval_90"] == [0.63, 1.01]
-assert elasticities["increase_1_7x_replication"]["estimate"] == 0.48
 assert elasticities["increase_3_7x_uncapped"]["estimate"] == 0.53
 assert elasticities["increase_3_7x_uncapped"]["interval_90"] == [0.37, 0.75]
+
+def session_total(run):
+    archive = json.loads((ROOT / "reads" / run / "benchmark.json").read_text())
+    return sum(int(game["solver_note"].split("=", 1)[1]) for game in archive["game_runs"])
+second_ratio = session_total("2026-11-01-b2y") / session_total("2026-11-01-b1y")
+assert math.isclose(second_ratio, second_day["observed_session_token_ratio"], abs_tol=1e-12)
 doubling = resources["second_model_budget_doubling_limits"]
 mercury = json.loads((ROOT / "reads" / "hosted" / "20261030_124800_merc-budget-2x" / "benchmark.json").read_text())
 mercury_tokens = [sum(event.get("generated_tokens", 0) for event in game["history"]) for game in mercury["game_runs"]]
@@ -167,7 +199,22 @@ for name, association in chronology["difficulty_associations"].items():
 writeup = (ROOT / "paper" / "writeup.md").read_text()
 body_words = len(writeup.split("## Abstract", 1)[1].split("## References", 1)[0].split())
 assert body_words <= 1500
-for required in ("179 entries", "about 180K", "−0.21 ± 1.27", "−0.33", "0.83 [0.63,1.01]", "0.53 [0.37,0.75]", "19.32%", "25.7", "On Flash-Next", "seeded reproduction", "register/tag-map.json"):
+for required in ("179 entries", "about 180K", "−0.21 ± 1.27", "−0.33", "0.83 [0.63,1.01]", "0.53 [0.37,0.75]", "19.32%", "25.7", "On Flash-Next", "seeded reproduction", "register/tag-map.json", "four-field notes", "human-launched", "0.82498", "All three later score contrasts"):
     assert required in writeup, required
-assert "runs/ledger" not in writeup
+for forbidden in ("no human in the loop", "six-line note", "three later reads landed inside bands", "runs/ledger"):
+    assert forbidden not in writeup, forbidden
+companion_text = (ROOT / "paper" / "companion.md").read_text()
+assert (ROOT / "register" / "prereg-log.md").read_text() in companion_text
+companion = companion_text.split("# Appendix A.", 1)[0]
+for forbidden in ("no human in the loop", "six lines of actionable text", "three later reads landed inside bands"):
+    assert forbidden not in companion, forbidden
+readme = (ROOT / "README.md").read_text()
+assert "No Human" not in readme and "before trusting either" not in readme
+figure_source = (ROOT / "paper" / "figures" / "paper_figures_v9.py").read_text()
+for required in ("four-field note", "offline evaluation", "0.82498", "1.7663791613811506"):
+    assert required in figure_source, required
+for forbidden in ("six-line note", "the read decides what returns", "1.06 if \"second day\""):
+    assert forbidden not in figure_source, forbidden
+for tool in ("build_companion.py", "prereg_log.py"):
+    assert "/Users/" not in (ROOT / "instruments" / tool).read_text(), tool
 print(f"evidence corrections PASS: registered pools, intervals, scopes, raw counters, timing hashes and writeup ({body_words} body words)")
